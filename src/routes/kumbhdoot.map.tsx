@@ -14,7 +14,7 @@ export const Route = createFileRoute("/kumbhdoot/map")({
 
 function KumbhdootMap() {
   return (
-    <PageShell>
+    <PageShell hideChatFab>
       <header className="mb-8">
         <div className="text-xs uppercase tracking-widest text-accent">KumbhDoot AI · Deep-Link to Facilities Map</div>
         <h1 className="mt-2 font-display text-5xl">From a question to a pin.</h1>
