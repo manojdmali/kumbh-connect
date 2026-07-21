@@ -20,21 +20,43 @@ export const Route = createFileRoute("/")({
 function Home() {
   const { t } = useT();
   const next = SNAN_DATES[0];
+  const heroRef = useRef<HTMLElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    if (!heroRef.current) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          videoRef.current?.play().catch(() => {});
+        } else {
+          videoRef.current?.pause();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    io.observe(heroRef.current);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <PageShell wide>
       {/* HERO */}
-      <section className="relative overflow-hidden">
+      <section ref={heroRef} className="relative overflow-hidden">
         <video
-          src={heroVideo.url}
+          ref={videoRef}
+          src={inView ? heroVideo.url : undefined}
           poster={hero}
-          autoPlay
           muted
           loop
           playsInline
-          preload="auto"
+          preload="none"
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover"
         />
+
 
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, oklch(0.198 0.06 275 / 0.35) 0%, oklch(0.14 0.06 275 / 0.9) 100%)" }} />
         {/* floating diyas */}
