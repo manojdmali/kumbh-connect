@@ -63,32 +63,22 @@ function Home() {
         {[15, 32, 55, 72, 88].map((x, i) => (
           <span key={i} className="absolute h-2 w-2 rounded-full bg-brass diya-glow animate-float" style={{ left: `${x}%`, bottom: `${20 + (i % 3) * 12}%`, animationDelay: `${i * 0.7}s` }} />
         ))}
-        <div className="relative mx-auto max-w-7xl px-4 py-24 sm:py-36 lg:py-44 text-primary-foreground">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brass/40 bg-white/5 backdrop-blur px-3 py-1 text-xs uppercase tracking-widest text-brass">
-              <Sparkles className="h-3 w-3" /> {t("hero_kicker")}
+        <div className="relative flex min-h-[60vh] sm:min-h-[70vh] items-end justify-center">
+          <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-4 pb-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/30 px-5 py-3 text-sm text-primary-foreground backdrop-blur">
+              <div className="flex items-center gap-2 text-brass">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brass opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-brass" />
+                </span>
+                {t("live_now")}
+              </div>
+              <div className="flex flex-wrap items-center gap-4 text-primary-foreground/90">
+                <span>Next Shahi Snan · <b className="text-brass">{next.name}</b> · {next.date}</span>
+                <span className="hidden sm:inline text-white/30">|</span>
+                <span className="text-primary-foreground/70">1.2 Cr pilgrims expected · {ALERTS.length} advisories active</span>
+              </div>
             </div>
-            <h1 className="mt-6 font-display text-4xl sm:text-5xl lg:text-[4.5rem] leading-[1.08]">
-              <span className="brass-text">{t("hero_title")}</span>
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg text-primary-foreground/85">{t("hero_sub")}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/snan-calendar" className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-accent-foreground shadow-brass hover:brightness-110" style={{ boxShadow: "var(--shadow-brass)" }}>
-                {t("hero_cta_primary")} <ArrowRight className="h-4 w-4" />
-              </Link>
-              <button onClick={openKumbhDoot} className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3 font-medium text-primary-foreground backdrop-blur hover:bg-white/10">
-                {t("hero_cta_secondary")}
-              </button>
-            </div>
-          </div>
-        </div>
-        {/* live strip */}
-        <div className="relative border-t border-white/10 bg-black/30 backdrop-blur text-primary-foreground">
-          <div className="mx-auto max-w-7xl px-4 py-3 flex flex-wrap items-center gap-6 text-sm">
-            <span className="inline-flex items-center gap-2 text-brass"><span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brass opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-brass" /></span>{t("live_now")}</span>
-            <span>Next Shahi Snan · <b className="text-brass">{next.name}</b> · {next.date}</span>
-            <span className="opacity-70">|</span>
-            <span>1.2 Cr pilgrims expected · {ALERTS.length} advisories active</span>
           </div>
         </div>
       </section>
