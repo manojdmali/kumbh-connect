@@ -13,7 +13,8 @@ export function openKumbhDoot() {
 export function KumbhDootFab() {
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const hideOnRoute = pathname.startsWith("/kumbhdoot");
+  void pathname;
+
 
   useEffect(() => {
     if (open) {
