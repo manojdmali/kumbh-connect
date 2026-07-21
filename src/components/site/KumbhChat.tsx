@@ -41,8 +41,30 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
+    setMessages(loadMessages());
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY) setMessages(loadMessages());
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  useEffect(() => {
+    try {
+      if (messages.length === 0) window.localStorage.removeItem(STORAGE_KEY);
+      else window.localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+    } catch { /* quota */ }
+  }, [messages]);
+
+  useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, status]);
+
+  function clearChat() {
+    if (status === "streaming") abortRef.current?.abort();
+    stopSpeaking();
+    setMessages([]);
+  }
 
   async function send(text: string) {
     if (!text.trim() || status === "streaming") return;
