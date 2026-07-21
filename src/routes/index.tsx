@@ -23,7 +23,18 @@ function Home() {
     <PageShell wide>
       {/* HERO */}
       <section className="relative overflow-hidden">
-        <img src={hero} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <video
+          src={heroVideo.url}
+          poster={hero}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, oklch(0.198 0.06 275 / 0.35) 0%, oklch(0.14 0.06 275 / 0.9) 100%)" }} />
         {/* floating diyas */}
         {[15, 32, 55, 72, 88].map((x, i) => (
