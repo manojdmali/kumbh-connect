@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { Mic, Send, Square, Volume2, Loader2, MapPin } from "lucide-react";
+import { Mic, Send, Square, Volume2, VolumeX, Loader2, MapPin } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useT } from "@/i18n";
@@ -22,6 +22,7 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
   const [input, setInput] = useState("");
   const [status, setStatus] = useState<"idle" | "streaming" | "listening" | "transcribing" | "speaking">("idle");
   const [ttsOn, setTtsOn] = useState(false);
+  const [speakingIdx, setSpeakingIdx] = useState<number | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const mediaRef = useRef<{ recorder: MediaRecorder; chunks: Blob[]; stream: MediaStream } | null>(null);
@@ -84,21 +85,31 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
     }
   }
 
-  async function speak(text: string) {
+  async function speak(text: string, idx?: number) {
     try {
+      if (audioRef.current) { audioRef.current.pause(); audioRef.current = null; }
       setStatus("speaking");
+      if (idx !== undefined) setSpeakingIdx(idx);
       const res = await fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, lang }) });
       if (!res.ok) throw new Error("TTS failed");
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
-      if (audioRef.current) audioRef.current.pause();
       const audio = new Audio(url);
       audioRef.current = audio;
-      audio.onended = () => setStatus("idle");
+      const clear = () => { setStatus("idle"); setSpeakingIdx(null); audioRef.current = null; };
+      audio.onended = clear;
+      audio.onpause = () => { if (audio.ended || audioRef.current !== audio) return; };
       await audio.play();
     } catch {
       setStatus("idle");
+      setSpeakingIdx(null);
     }
+  }
+
+  function stopSpeaking() {
+    if (audioRef.current) { audioRef.current.pause(); audioRef.current = null; }
+    setSpeakingIdx(null);
+    if (status === "speaking") setStatus("idle");
   }
 
   async function toggleMic() {
@@ -200,6 +211,16 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
                 >
                   <MapPin className="h-3.5 w-3.5 text-accent" />
                   Open on facilities map
+                </button>
+              )}
+              {m.role === "assistant" && m.content && (
+                <button
+                  onClick={() => speakingIdx === i ? stopSpeaking() : speak(stripMarkdown(m.content), i)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/60 px-2.5 py-1 text-[11px] text-muted-foreground hover:border-accent hover:text-accent transition-colors"
+                  aria-label={speakingIdx === i ? "Stop reading" : "Read aloud"}
+                  disabled={status === "speaking" && speakingIdx !== i}
+                >
+                  {speakingIdx === i ? <><VolumeX className="h-3 w-3" /> Stop</> : <><Volume2 className="h-3 w-3" /> Read aloud</>}
                 </button>
               )}
             </div>
