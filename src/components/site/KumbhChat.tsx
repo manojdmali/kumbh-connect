@@ -85,21 +85,31 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
     }
   }
 
-  async function speak(text: string) {
+  async function speak(text: string, idx?: number) {
     try {
+      if (audioRef.current) { audioRef.current.pause(); audioRef.current = null; }
       setStatus("speaking");
+      if (idx !== undefined) setSpeakingIdx(idx);
       const res = await fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, lang }) });
       if (!res.ok) throw new Error("TTS failed");
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
-      if (audioRef.current) audioRef.current.pause();
       const audio = new Audio(url);
       audioRef.current = audio;
-      audio.onended = () => setStatus("idle");
+      const clear = () => { setStatus("idle"); setSpeakingIdx(null); audioRef.current = null; };
+      audio.onended = clear;
+      audio.onpause = () => { if (audio.ended || audioRef.current !== audio) return; };
       await audio.play();
     } catch {
       setStatus("idle");
+      setSpeakingIdx(null);
     }
+  }
+
+  function stopSpeaking() {
+    if (audioRef.current) { audioRef.current.pause(); audioRef.current = null; }
+    setSpeakingIdx(null);
+    if (status === "speaking") setStatus("idle");
   }
 
   async function toggleMic() {
