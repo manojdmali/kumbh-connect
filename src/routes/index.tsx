@@ -1,11 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
-import { KumbhChat } from "@/components/site/KumbhChat";
+import { openKumbhDoot } from "@/components/site/KumbhDootFab";
 import { useT } from "@/i18n";
 import { SNAN_DATES, ALERTS } from "@/data/mock";
 import hero from "@/assets/hero-kumbh.jpg";
 import { ArrowRight, Calendar, MapPin, Bell, ShieldAlert, Sparkles } from "lucide-react";
-import { useState } from "react";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -18,7 +17,6 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const { t } = useT();
-  const [chatOpen, setChatOpen] = useState(false);
   const next = SNAN_DATES[0];
   return (
     <PageShell wide>
@@ -43,7 +41,7 @@ function Home() {
               <Link to="/snan-calendar" className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-accent-foreground shadow-brass hover:brightness-110" style={{ boxShadow: "var(--shadow-brass)" }}>
                 {t("hero_cta_primary")} <ArrowRight className="h-4 w-4" />
               </Link>
-              <button onClick={() => setChatOpen(true)} className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3 font-medium text-primary-foreground backdrop-blur hover:bg-white/10">
+              <button onClick={openKumbhDoot} className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3 font-medium text-primary-foreground backdrop-blur hover:bg-white/10">
                 {t("hero_cta_secondary")}
               </button>
             </div>
@@ -85,23 +83,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Featured KumbhDoot */}
-      <section className="border-y bg-indigo-night text-primary-foreground">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 lg:grid-cols-2 lg:items-center">
-          <div>
-            <div className="text-xs uppercase tracking-widest text-brass">KumbhDoot AI · मराठी · हिन्दी · English</div>
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl">Ask in your own voice.</h2>
-            <p className="mt-4 max-w-lg text-primary-foreground/80">Say <i>"रामकुंडाला कसं जायचं?"</i> or type any question. KumbhDoot answers with the right snan time, nearest facility, or one-tap directions on the map.</p>
-            <Link to="/kumbhdoot" className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-foreground shadow-brass">
-              Open KumbhDoot <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-          <div className="lg:h-[560px]">
-            <KumbhChat compact />
-          </div>
-        </div>
-      </section>
-
       {/* Alerts + Snan preview */}
       <section className="mx-auto max-w-7xl px-4 py-20">
         <div className="grid gap-10 lg:grid-cols-2">
@@ -136,14 +117,6 @@ function Home() {
           </div>
         </div>
       </section>
-
-      {chatOpen && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center sm:justify-center bg-black/60 p-3" onClick={() => setChatOpen(false)}>
-          <div onClick={(e) => e.stopPropagation()} className="w-full sm:max-w-2xl">
-            <KumbhChat compact />
-          </div>
-        </div>
-      )}
     </PageShell>
   );
 }
