@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { Mic, Send, Square, Volume2, Loader2, MapPin } from "lucide-react";
+import { Mic, Send, Square, Volume2, VolumeX, Loader2, MapPin } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useT } from "@/i18n";
