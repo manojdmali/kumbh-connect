@@ -184,12 +184,7 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
             }>
               {m.content ? (
                 m.role === "assistant" ? (
-                  <div className="prose prose-sm max-w-none text-[15px] leading-[1.65] text-foreground
-                    prose-p:my-1.5 prose-headings:font-display prose-headings:mt-3 prose-headings:mb-1.5
-                    prose-strong:font-semibold prose-strong:text-foreground
-                    prose-ul:my-1.5 prose-ol:my-1.5 prose-li:my-0.5 prose-li:marker:text-accent
-                    prose-a:text-accent prose-a:underline-offset-2
-                    prose-code:rounded prose-code:bg-secondary prose-code:px-1 prose-code:py-0.5 prose-code:text-[13px] prose-code:before:content-none prose-code:after:content-none">
+                  <div className="text-[15px] leading-[1.65] text-foreground font-sans space-y-2 [&_p]:my-0 [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1 [&_li]:marker:text-accent [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-2 [&_code]:rounded [&_code]:bg-secondary [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[13px] [&_code]:font-mono [&_h1]:font-display [&_h1]:text-lg [&_h1]:font-semibold [&_h2]:font-display [&_h2]:text-base [&_h2]:font-semibold [&_h3]:font-semibold">
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
                   </div>
                 ) : (
