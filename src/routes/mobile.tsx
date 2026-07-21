@@ -4,7 +4,7 @@ import { PhoneFrame } from "@/components/site/PhoneFrame";
 import { Calendar, MapPin, Bell, Mic, ShieldAlert, ArrowRight, Search } from "lucide-react";
 import { SNAN_DATES, ALERTS } from "@/data/mock";
 import hero from "@/assets/hero-kumbh.jpg";
-import mark from "@/assets/kumbhdoot-mark.png";
+import mark from "@/assets/kumbhdoot-bot.png";
 
 export const Route = createFileRoute("/mobile")({
   head: () => ({ meta: [{ title: "Mobile App — Nashik Mahakumbh 2027" }, { name: "description", content: "Preview of the pilgrim mobile app home screen." }]}),

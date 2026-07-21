@@ -12,7 +12,7 @@ export const Route = createFileRoute("/kumbhdoot")({
 
 function KumbhdootPage() {
   return (
-    <PageShell>
+    <PageShell hideChatFab>
       <header className="mb-6">
         <div className="text-xs uppercase tracking-widest text-accent">KumbhDoot AI · Marathi Voice Query</div>
         <h1 className="mt-2 font-display text-5xl">तुमचा आवाज, तुमचा मार्गदर्शक.</h1>
