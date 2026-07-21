@@ -77,7 +77,7 @@ export function KumbhDootFab() {
           onClick={() => setOpen(true)}
           aria-label="Open KumbhDoot AI assistant (press / )"
           title="Ask KumbhDoot — press / or Ctrl+K"
-          className="fixed bottom-4 right-4 z-40 group flex items-center gap-2 rounded-full pl-2 pr-3 sm:pr-4 py-2 bg-gradient-to-br from-saffron to-brass text-indigo-night shadow-2xl hover:scale-105 active:scale-95 transition-transform sm:bottom-6 sm:right-6"
+          className="fixed bottom-20 right-3 z-40 group flex items-center gap-2 rounded-full pl-2 pr-3 sm:pr-4 py-2 bg-gradient-to-br from-saffron to-brass text-indigo-night shadow-2xl hover:scale-105 active:scale-95 transition-transform lg:bottom-6 lg:right-6"
           style={{ boxShadow: "0 12px 40px -8px rgba(255,140,0,0.55)" }}
         >
           <span className="relative flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center">
