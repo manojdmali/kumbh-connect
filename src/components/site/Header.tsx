@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useT, type Lang } from "@/i18n";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import kumbhMark from "@/assets/kumbhdoot-mark.png";
+import kumbhMark from "@/assets/kumbhdoot-bot.png";
 
 const langs: { code: Lang; label: string }[] = [
   { code: "en", label: "EN" },

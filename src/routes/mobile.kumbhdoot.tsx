@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
 import { PhoneFrame } from "@/components/site/PhoneFrame";
 import { Mic, Phone, MapPin } from "lucide-react";
-import mark from "@/assets/kumbhdoot-mark.png";
+import mark from "@/assets/kumbhdoot-bot.png";
 
 export const Route = createFileRoute("/mobile/kumbhdoot")({
   head: () => ({ meta: [{ title: "Mobile · KumbhDoot Voice — Nashik Mahakumbh 2027" }, { name: "description", content: "Voice-first pilgrim assistant with emergency shortcut." }]}),
