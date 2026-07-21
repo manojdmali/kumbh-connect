@@ -83,23 +83,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Featured KumbhDoot */}
-      <section className="border-y bg-indigo-night text-primary-foreground">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 lg:grid-cols-2 lg:items-center">
-          <div>
-            <div className="text-xs uppercase tracking-widest text-brass">KumbhDoot AI · मराठी · हिन्दी · English</div>
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl">Ask in your own voice.</h2>
-            <p className="mt-4 max-w-lg text-primary-foreground/80">Say <i>"रामकुंडाला कसं जायचं?"</i> or type any question. KumbhDoot answers with the right snan time, nearest facility, or one-tap directions on the map.</p>
-            <Link to="/kumbhdoot" className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-foreground shadow-brass">
-              Open KumbhDoot <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-          <div className="lg:h-[560px]">
-            <KumbhChat compact />
-          </div>
-        </div>
-      </section>
-
       {/* Alerts + Snan preview */}
       <section className="mx-auto max-w-7xl px-4 py-20">
         <div className="grid gap-10 lg:grid-cols-2">
