@@ -229,7 +229,7 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
               <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-foreground/70 max-w-md mx-auto">Ask by text or tap the mic to speak in Marathi, Hindi or English.</p>
               <div className="mt-6 grid gap-2.5 sm:grid-cols-2 max-w-lg mx-auto text-left">
                 {sugg.map((s) => (
-                  <button key={s} onClick={() => send(s)} className="rounded-xl border border-border/60 bg-card/80 backdrop-blur px-3.5 py-2.5 text-sm text-foreground hover:border-accent hover:bg-accent/10 hover:text-accent-foreground hover:translate-x-1 hover:shadow-md transition-all duration-200">
+                  <button key={s} onClick={() => send(s)} className="rounded-xl border border-border/60 bg-card/80 backdrop-blur px-3.5 py-2.5 text-sm text-foreground hover:border-accent hover:bg-accent/10 hover:text-[oklch(0.42_0.11_55)] hover:translate-x-1 hover:shadow-md transition-all duration-200">
                     {s}
                   </button>
                 ))}
