@@ -73,7 +73,7 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
           } catch { /* ignore */ }
         }
       }
-      if (ttsOn && assistant.trim()) speak(assistant);
+      if (ttsOn && assistant.trim()) speak(stripMarkdown(assistant));
     } catch (err) {
       if ((err as Error).name !== "AbortError") {
         setMessages((m) => [...m, { role: "assistant", content: "मला माफ करा, त्रुटी झाली. / Sorry, something went wrong." }]);
