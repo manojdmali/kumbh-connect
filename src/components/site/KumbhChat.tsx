@@ -22,6 +22,7 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
   const [input, setInput] = useState("");
   const [status, setStatus] = useState<"idle" | "streaming" | "listening" | "transcribing" | "speaking">("idle");
   const [ttsOn, setTtsOn] = useState(false);
+  const [speakingIdx, setSpeakingIdx] = useState<number | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const mediaRef = useRef<{ recorder: MediaRecorder; chunks: Blob[]; stream: MediaStream } | null>(null);
