@@ -213,6 +213,9 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
             <Trash2 className="h-4 w-4" />
           </button>
         )}
+      </div>
+
+
 
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-5 space-y-4">
         {messages.length === 0 && (
