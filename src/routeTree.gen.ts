@@ -13,6 +13,7 @@ import { Route as SosRouteImport } from './routes/sos'
 import { Route as SnanCalendarRouteImport } from './routes/snan-calendar'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as RoutesRouteImport } from './routes/routes'
+import { Route as MobileRouteImport } from './routes/mobile'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as LostFoundRouteImport } from './routes/lost-found'
 import { Route as KumbhdootRouteImport } from './routes/kumbhdoot'
@@ -24,10 +25,14 @@ import { Route as DarshanRouteImport } from './routes/darshan'
 import { Route as BookingRouteImport } from './routes/booking'
 import { Route as AlertsRouteImport } from './routes/alerts'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MobileKumbhdootRouteImport } from './routes/mobile.kumbhdoot'
 import { Route as KumbhdootMapRouteImport } from './routes/kumbhdoot.map'
 import { Route as ApiTtsRouteImport } from './routes/api/tts'
 import { Route as ApiTranscribeRouteImport } from './routes/api/transcribe'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as AdminRolesRouteImport } from './routes/admin.roles'
+import { Route as AdminMisRouteImport } from './routes/admin.mis'
+import { Route as AdminCmsRouteImport } from './routes/admin.cms'
 
 const SosRoute = SosRouteImport.update({
   id: '/sos',
@@ -47,6 +52,11 @@ const SearchRoute = SearchRouteImport.update({
 const RoutesRoute = RoutesRouteImport.update({
   id: '/routes',
   path: '/routes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MobileRoute = MobileRouteImport.update({
+  id: '/mobile',
+  path: '/mobile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MediaRoute = MediaRouteImport.update({
@@ -104,6 +114,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MobileKumbhdootRoute = MobileKumbhdootRouteImport.update({
+  id: '/kumbhdoot',
+  path: '/kumbhdoot',
+  getParentRoute: () => MobileRoute,
+} as any)
 const KumbhdootMapRoute = KumbhdootMapRouteImport.update({
   id: '/map',
   path: '/map',
@@ -124,6 +139,21 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRolesRoute = AdminRolesRouteImport.update({
+  id: '/admin/roles',
+  path: '/admin/roles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminMisRoute = AdminMisRouteImport.update({
+  id: '/admin/mis',
+  path: '/admin/mis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminCmsRoute = AdminCmsRouteImport.update({
+  id: '/admin/cms',
+  path: '/admin/cms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -137,14 +167,19 @@ export interface FileRoutesByFullPath {
   '/kumbhdoot': typeof KumbhdootRouteWithChildren
   '/lost-found': typeof LostFoundRoute
   '/media': typeof MediaRoute
+  '/mobile': typeof MobileRouteWithChildren
   '/routes': typeof RoutesRoute
   '/search': typeof SearchRoute
   '/snan-calendar': typeof SnanCalendarRoute
   '/sos': typeof SosRoute
+  '/admin/cms': typeof AdminCmsRoute
+  '/admin/mis': typeof AdminMisRoute
+  '/admin/roles': typeof AdminRolesRoute
   '/api/chat': typeof ApiChatRoute
   '/api/transcribe': typeof ApiTranscribeRoute
   '/api/tts': typeof ApiTtsRoute
   '/kumbhdoot/map': typeof KumbhdootMapRoute
+  '/mobile/kumbhdoot': typeof MobileKumbhdootRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -158,14 +193,19 @@ export interface FileRoutesByTo {
   '/kumbhdoot': typeof KumbhdootRouteWithChildren
   '/lost-found': typeof LostFoundRoute
   '/media': typeof MediaRoute
+  '/mobile': typeof MobileRouteWithChildren
   '/routes': typeof RoutesRoute
   '/search': typeof SearchRoute
   '/snan-calendar': typeof SnanCalendarRoute
   '/sos': typeof SosRoute
+  '/admin/cms': typeof AdminCmsRoute
+  '/admin/mis': typeof AdminMisRoute
+  '/admin/roles': typeof AdminRolesRoute
   '/api/chat': typeof ApiChatRoute
   '/api/transcribe': typeof ApiTranscribeRoute
   '/api/tts': typeof ApiTtsRoute
   '/kumbhdoot/map': typeof KumbhdootMapRoute
+  '/mobile/kumbhdoot': typeof MobileKumbhdootRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -180,14 +220,19 @@ export interface FileRoutesById {
   '/kumbhdoot': typeof KumbhdootRouteWithChildren
   '/lost-found': typeof LostFoundRoute
   '/media': typeof MediaRoute
+  '/mobile': typeof MobileRouteWithChildren
   '/routes': typeof RoutesRoute
   '/search': typeof SearchRoute
   '/snan-calendar': typeof SnanCalendarRoute
   '/sos': typeof SosRoute
+  '/admin/cms': typeof AdminCmsRoute
+  '/admin/mis': typeof AdminMisRoute
+  '/admin/roles': typeof AdminRolesRoute
   '/api/chat': typeof ApiChatRoute
   '/api/transcribe': typeof ApiTranscribeRoute
   '/api/tts': typeof ApiTtsRoute
   '/kumbhdoot/map': typeof KumbhdootMapRoute
+  '/mobile/kumbhdoot': typeof MobileKumbhdootRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -203,14 +248,19 @@ export interface FileRouteTypes {
     | '/kumbhdoot'
     | '/lost-found'
     | '/media'
+    | '/mobile'
     | '/routes'
     | '/search'
     | '/snan-calendar'
     | '/sos'
+    | '/admin/cms'
+    | '/admin/mis'
+    | '/admin/roles'
     | '/api/chat'
     | '/api/transcribe'
     | '/api/tts'
     | '/kumbhdoot/map'
+    | '/mobile/kumbhdoot'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -224,14 +274,19 @@ export interface FileRouteTypes {
     | '/kumbhdoot'
     | '/lost-found'
     | '/media'
+    | '/mobile'
     | '/routes'
     | '/search'
     | '/snan-calendar'
     | '/sos'
+    | '/admin/cms'
+    | '/admin/mis'
+    | '/admin/roles'
     | '/api/chat'
     | '/api/transcribe'
     | '/api/tts'
     | '/kumbhdoot/map'
+    | '/mobile/kumbhdoot'
   id:
     | '__root__'
     | '/'
@@ -245,14 +300,19 @@ export interface FileRouteTypes {
     | '/kumbhdoot'
     | '/lost-found'
     | '/media'
+    | '/mobile'
     | '/routes'
     | '/search'
     | '/snan-calendar'
     | '/sos'
+    | '/admin/cms'
+    | '/admin/mis'
+    | '/admin/roles'
     | '/api/chat'
     | '/api/transcribe'
     | '/api/tts'
     | '/kumbhdoot/map'
+    | '/mobile/kumbhdoot'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -267,10 +327,14 @@ export interface RootRouteChildren {
   KumbhdootRoute: typeof KumbhdootRouteWithChildren
   LostFoundRoute: typeof LostFoundRoute
   MediaRoute: typeof MediaRoute
+  MobileRoute: typeof MobileRouteWithChildren
   RoutesRoute: typeof RoutesRoute
   SearchRoute: typeof SearchRoute
   SnanCalendarRoute: typeof SnanCalendarRoute
   SosRoute: typeof SosRoute
+  AdminCmsRoute: typeof AdminCmsRoute
+  AdminMisRoute: typeof AdminMisRoute
+  AdminRolesRoute: typeof AdminRolesRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiTranscribeRoute: typeof ApiTranscribeRoute
   ApiTtsRoute: typeof ApiTtsRoute
@@ -304,6 +368,13 @@ declare module '@tanstack/react-router' {
       path: '/routes'
       fullPath: '/routes'
       preLoaderRoute: typeof RoutesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mobile': {
+      id: '/mobile'
+      path: '/mobile'
+      fullPath: '/mobile'
+      preLoaderRoute: typeof MobileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/media': {
@@ -383,6 +454,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mobile/kumbhdoot': {
+      id: '/mobile/kumbhdoot'
+      path: '/kumbhdoot'
+      fullPath: '/mobile/kumbhdoot'
+      preLoaderRoute: typeof MobileKumbhdootRouteImport
+      parentRoute: typeof MobileRoute
+    }
     '/kumbhdoot/map': {
       id: '/kumbhdoot/map'
       path: '/map'
@@ -411,6 +489,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/roles': {
+      id: '/admin/roles'
+      path: '/admin/roles'
+      fullPath: '/admin/roles'
+      preLoaderRoute: typeof AdminRolesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/mis': {
+      id: '/admin/mis'
+      path: '/admin/mis'
+      fullPath: '/admin/mis'
+      preLoaderRoute: typeof AdminMisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/cms': {
+      id: '/admin/cms'
+      path: '/admin/cms'
+      fullPath: '/admin/cms'
+      preLoaderRoute: typeof AdminCmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -426,6 +525,17 @@ const KumbhdootRouteWithChildren = KumbhdootRoute._addFileChildren(
   KumbhdootRouteChildren,
 )
 
+interface MobileRouteChildren {
+  MobileKumbhdootRoute: typeof MobileKumbhdootRoute
+}
+
+const MobileRouteChildren: MobileRouteChildren = {
+  MobileKumbhdootRoute: MobileKumbhdootRoute,
+}
+
+const MobileRouteWithChildren =
+  MobileRoute._addFileChildren(MobileRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AlertsRoute: AlertsRoute,
@@ -438,10 +548,14 @@ const rootRouteChildren: RootRouteChildren = {
   KumbhdootRoute: KumbhdootRouteWithChildren,
   LostFoundRoute: LostFoundRoute,
   MediaRoute: MediaRoute,
+  MobileRoute: MobileRouteWithChildren,
   RoutesRoute: RoutesRoute,
   SearchRoute: SearchRoute,
   SnanCalendarRoute: SnanCalendarRoute,
   SosRoute: SosRoute,
+  AdminCmsRoute: AdminCmsRoute,
+  AdminMisRoute: AdminMisRoute,
+  AdminRolesRoute: AdminRolesRoute,
   ApiChatRoute: ApiChatRoute,
   ApiTranscribeRoute: ApiTranscribeRoute,
   ApiTtsRoute: ApiTtsRoute,
