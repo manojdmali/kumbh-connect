@@ -52,8 +52,11 @@ function Home() {
           loop
           playsInline
           preload="none"
+          autoPlay
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover"
+          onLoadedData={() => videoRef.current?.play().catch(() => {})}
+          onCanPlay={() => videoRef.current?.play().catch(() => {})}
         />
 
 
