@@ -4,6 +4,7 @@ import { Mic, Send, Square, Volume2, Loader2, MapPin } from "lucide-react";
 import { useT } from "@/i18n";
 import kumbhMark from "@/assets/kumbhdoot-bot.png";
 
+
 type Msg = { role: "user" | "assistant"; content: string; tool?: { name: string; facilityId?: string } };
 
 const suggestions: Record<string, string[]> = {
