@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Home, CalendarDays, MapPin, Bot, Siren } from "lucide-react";
 import { useT } from "@/i18n";
+import { openKumbhDoot } from "./KumbhDootFab";
 
 export function MobileTabBar() {
   const { t } = useT();
@@ -8,10 +9,11 @@ export function MobileTabBar() {
   const tabs = [
     { to: "/", label: t("nav_home"), icon: Home, exact: true },
     { to: "/snan-calendar", label: t("nav_snan"), icon: CalendarDays },
-    { to: "/kumbhdoot", label: "KumbhDoot", icon: Bot, primary: true },
+    { to: "#kumbhdoot", label: "KumbhDoot", icon: Bot, primary: true, action: "chat" as const },
     { to: "/facilities", label: t("nav_facilities"), icon: MapPin },
     { to: "/sos", label: t("nav_sos"), icon: Siren, danger: true },
   ];
+
   const isActive = (to: string, exact?: boolean) => (exact ? path === to : path === to || path.startsWith(to + "/"));
 
   return (
