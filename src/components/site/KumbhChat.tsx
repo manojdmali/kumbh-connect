@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Mic, Send, Square, Volume2, Loader2, MapPin } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { useT } from "@/i18n";
 import kumbhMark from "@/assets/kumbhdoot-bot.png";
 
@@ -71,7 +73,7 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
           } catch { /* ignore */ }
         }
       }
-      if (ttsOn && assistant.trim()) speak(assistant);
+      if (ttsOn && assistant.trim()) speak(stripMarkdown(assistant));
     } catch (err) {
       if ((err as Error).name !== "AbortError") {
         setMessages((m) => [...m, { role: "assistant", content: "मला माफ करा, त्रुटी झाली. / Sorry, something went wrong." }]);
@@ -177,12 +179,20 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
           <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start gap-3"}>
             {m.role === "assistant" && <img src={kumbhMark} alt="" width={28} height={28} className="mt-1 h-7 w-7 rounded-full ring-1 ring-brass/40 shrink-0" />}
             <div className={m.role === "user"
-              ? "max-w-[80%] rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 text-sm text-primary-foreground"
-              : "max-w-[85%] space-y-2"
+              ? "max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 text-[15px] leading-relaxed text-primary-foreground"
+              : "max-w-[88%] space-y-2"
             }>
-              <div className="whitespace-pre-wrap text-sm leading-relaxed">
-                {m.content || (status === "streaming" && i === messages.length - 1 ? <span className="inline-flex gap-1"><Dot /><Dot delay={100} /><Dot delay={200} /></span> : "")}
-              </div>
+              {m.content ? (
+                m.role === "assistant" ? (
+                  <div className="text-[15px] leading-[1.65] text-foreground font-sans space-y-2 [&_p]:my-0 [&_strong]:font-semibold [&_strong]:text-foreground [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1 [&_li]:marker:text-accent [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-2 [&_code]:rounded [&_code]:bg-secondary [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[13px] [&_code]:font-mono [&_h1]:font-display [&_h1]:text-lg [&_h1]:font-semibold [&_h2]:font-display [&_h2]:text-base [&_h2]:font-semibold [&_h3]:font-semibold">
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
+                  </div>
+                ) : (
+                  <div className="whitespace-pre-wrap">{m.content}</div>
+                )
+              ) : (
+                status === "streaming" && i === messages.length - 1 ? <span className="inline-flex gap-1"><Dot /><Dot delay={100} /><Dot delay={200} /></span> : null
+              )}
               {m.tool?.name === "open_facility_on_map" && m.tool.facilityId && (
                 <button
                   onClick={() => nav({ to: "/facilities", search: { focus: m.tool!.facilityId! } })}
@@ -232,4 +242,17 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
 
 function Dot({ delay = 0 }: { delay?: number }) {
   return <span className="inline-block h-1.5 w-1.5 rounded-full bg-current animate-pulse" style={{ animationDelay: `${delay}ms` }} />;
+}
+
+function stripMarkdown(md: string): string {
+  return md
+    .replace(/```[\s\S]*?```/g, "")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/__([^_]+)__/g, "$1")
+    .replace(/_([^_]+)_/g, "$1")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/^\s*[-*+]\s+/gm, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
 }
