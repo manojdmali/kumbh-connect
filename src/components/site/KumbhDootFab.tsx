@@ -1,10 +1,19 @@
 import { useEffect, useState } from "react";
 import { X, MessageCircle } from "lucide-react";
+import { useRouterState } from "@tanstack/react-router";
 import { KumbhChat } from "./KumbhChat";
 import botIcon from "@/assets/kumbhdoot-bot.png";
 
+export function openKumbhDoot() {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent("kumbhdoot:open"));
+  }
+}
+
 export function KumbhDootFab() {
   const [open, setOpen] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const hideOnRoute = pathname.startsWith("/kumbhdoot");
 
   useEffect(() => {
     if (open) {
@@ -14,23 +23,55 @@ export function KumbhDootFab() {
     }
   }, [open]);
 
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      const typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
+      if (typing) return;
+      if (e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) {
+        e.preventDefault();
+        setOpen(true);
+      }
+      if (e.key === "Escape") setOpen(false);
+    };
+    const onDocClick = (e: MouseEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest?.("[data-kumbhdoot-open]");
+      if (el) {
+        e.preventDefault();
+        setOpen(true);
+      }
+    };
+    window.addEventListener("kumbhdoot:open", onOpen);
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("click", onDocClick);
+    return () => {
+      window.removeEventListener("kumbhdoot:open", onOpen);
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onDocClick);
+    };
+  }, []);
+
+  if (hideOnRoute && !open) return null;
+
   return (
     <>
       {!open && (
         <button
           onClick={() => setOpen(true)}
-          aria-label="Open KumbhDoot AI assistant"
-          className="fixed bottom-5 right-5 z-40 group flex items-center gap-2 rounded-full pl-2 pr-4 py-2 bg-gradient-to-br from-saffron to-brass text-indigo-night shadow-2xl hover:scale-105 active:scale-95 transition-transform sm:bottom-6 sm:right-6"
+          aria-label="Open KumbhDoot AI assistant (press / )"
+          title="Ask KumbhDoot — press / or Ctrl+K"
+          className="fixed bottom-4 right-4 z-40 group flex items-center gap-2 rounded-full pl-2 pr-3 sm:pr-4 py-2 bg-gradient-to-br from-saffron to-brass text-indigo-night shadow-2xl hover:scale-105 active:scale-95 transition-transform sm:bottom-6 sm:right-6"
           style={{ boxShadow: "0 12px 40px -8px rgba(255,140,0,0.55)" }}
         >
-          <span className="relative flex h-12 w-12 items-center justify-center">
+          <span className="relative flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center">
             <span className="absolute inset-0 rounded-full bg-saffron/40 animate-ping" />
             <span className="absolute inset-0 rounded-full bg-white/90" />
-            <img src={botIcon} alt="" width={40} height={40} className="relative h-9 w-9" />
+            <img src={botIcon} alt="" width={40} height={40} className="relative h-8 w-8 sm:h-9 sm:w-9" />
           </span>
           <span className="hidden sm:flex flex-col items-start leading-tight pr-1">
             <span className="font-display text-sm font-semibold">Ask KumbhDoot</span>
-            <span className="text-[10px] opacity-80">मराठी · हिन्दी · English</span>
+            <span className="text-[10px] opacity-80">मराठी · हिन्दी · English · press /</span>
           </span>
           <span className="absolute -top-1 -right-1 flex h-3 w-3">
             <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
@@ -63,5 +104,4 @@ export function KumbhDootFab() {
   );
 }
 
-// Fallback icon export in case tree-shaking complains
 export const _msg = MessageCircle;
