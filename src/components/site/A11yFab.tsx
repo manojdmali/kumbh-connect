@@ -38,7 +38,7 @@ export function A11yFab() {
       <button
         aria-label={t("accessibility")}
         onClick={() => setOpen(true)}
-        className="fixed bottom-5 left-5 z-40 h-12 w-12 rounded-full bg-primary text-primary-foreground shadow-elegant hover:opacity-90"
+        className="fixed bottom-20 left-4 z-40 h-11 w-11 rounded-full bg-primary text-primary-foreground shadow-elegant hover:opacity-90 lg:bottom-5 lg:left-5 lg:h-12 lg:w-12"
         style={{ boxShadow: "var(--shadow-elegant)" }}
       >
         <Accessibility className="mx-auto h-5 w-5" />
