@@ -17,7 +17,6 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const { t } = useT();
-  const [chatOpen, setChatOpen] = useState(false);
   const next = SNAN_DATES[0];
   return (
     <PageShell wide>
