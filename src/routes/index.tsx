@@ -41,7 +41,7 @@ function Home() {
               <Link to="/snan-calendar" className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-accent-foreground shadow-brass hover:brightness-110" style={{ boxShadow: "var(--shadow-brass)" }}>
                 {t("hero_cta_primary")} <ArrowRight className="h-4 w-4" />
               </Link>
-              <button onClick={() => setChatOpen(true)} className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3 font-medium text-primary-foreground backdrop-blur hover:bg-white/10">
+              <button onClick={openKumbhDoot} className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3 font-medium text-primary-foreground backdrop-blur hover:bg-white/10">
                 {t("hero_cta_secondary")}
               </button>
             </div>
