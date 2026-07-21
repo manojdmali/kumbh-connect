@@ -213,6 +213,16 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
                   Open on facilities map
                 </button>
               )}
+              {m.role === "assistant" && m.content && (
+                <button
+                  onClick={() => speakingIdx === i ? stopSpeaking() : speak(stripMarkdown(m.content), i)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/60 px-2.5 py-1 text-[11px] text-muted-foreground hover:border-accent hover:text-accent transition-colors"
+                  aria-label={speakingIdx === i ? "Stop reading" : "Read aloud"}
+                  disabled={status === "speaking" && speakingIdx !== i}
+                >
+                  {speakingIdx === i ? <><VolumeX className="h-3 w-3" /> Stop</> : <><Volume2 className="h-3 w-3" /> Read aloud</>}
+                </button>
+              )}
             </div>
           </div>
         ))}
