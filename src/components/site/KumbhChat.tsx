@@ -203,7 +203,16 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
         >
           <Volume2 className="h-4 w-4" />
         </button>
-      </div>
+        {messages.length > 0 && (
+          <button
+            onClick={clearChat}
+            className="rounded-full bg-white/10 p-2 text-xs hover:bg-white/20"
+            title="Clear conversation"
+            aria-label="Clear conversation"
+          >
+            <Trash2 className="h-4 w-4" />
+          </button>
+        )}
 
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-5 space-y-4">
         {messages.length === 0 && (
