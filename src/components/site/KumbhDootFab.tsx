@@ -50,6 +50,8 @@ export function KumbhDootFab() {
       // Match any clickable element whose visible label mentions KumbhDoot.
       const clickable = target.closest("button, a, [role='button']") as HTMLElement | null;
       if (!clickable) return;
+      // Let real navigation links (e.g. header nav to /kumbhdoot pages) work normally.
+      if (clickable.tagName === "A" && (clickable as HTMLAnchorElement).getAttribute("href")) return;
       const label = (clickable.getAttribute("aria-label") || clickable.textContent || "").trim();
       if (label && PROMPT_RE.test(label)) {
         e.preventDefault();
