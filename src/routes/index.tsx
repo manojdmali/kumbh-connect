@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
-import { KumbhChat } from "@/components/site/KumbhChat";
 import { useT } from "@/i18n";
 import { SNAN_DATES, ALERTS } from "@/data/mock";
 import hero from "@/assets/hero-kumbh.jpg";
