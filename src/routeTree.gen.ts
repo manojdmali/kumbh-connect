@@ -9,15 +9,105 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SosRouteImport } from './routes/sos'
+import { Route as SnanCalendarRouteImport } from './routes/snan-calendar'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as RoutesRouteImport } from './routes/routes'
+import { Route as MediaRouteImport } from './routes/media'
+import { Route as LostFoundRouteImport } from './routes/lost-found'
+import { Route as KumbhdootRouteImport } from './routes/kumbhdoot'
+import { Route as HeritageRouteImport } from './routes/heritage'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as FacilitiesRouteImport } from './routes/facilities'
+import { Route as DepartmentsRouteImport } from './routes/departments'
+import { Route as DarshanRouteImport } from './routes/darshan'
+import { Route as BookingRouteImport } from './routes/booking'
+import { Route as AlertsRouteImport } from './routes/alerts'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as KumbhdootMapRouteImport } from './routes/kumbhdoot.map'
 import { Route as ApiTtsRouteImport } from './routes/api/tts'
 import { Route as ApiTranscribeRouteImport } from './routes/api/transcribe'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 
+const SosRoute = SosRouteImport.update({
+  id: '/sos',
+  path: '/sos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SnanCalendarRoute = SnanCalendarRouteImport.update({
+  id: '/snan-calendar',
+  path: '/snan-calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoutesRoute = RoutesRouteImport.update({
+  id: '/routes',
+  path: '/routes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaRoute = MediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LostFoundRoute = LostFoundRouteImport.update({
+  id: '/lost-found',
+  path: '/lost-found',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KumbhdootRoute = KumbhdootRouteImport.update({
+  id: '/kumbhdoot',
+  path: '/kumbhdoot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HeritageRoute = HeritageRouteImport.update({
+  id: '/heritage',
+  path: '/heritage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FacilitiesRoute = FacilitiesRouteImport.update({
+  id: '/facilities',
+  path: '/facilities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DepartmentsRoute = DepartmentsRouteImport.update({
+  id: '/departments',
+  path: '/departments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DarshanRoute = DarshanRouteImport.update({
+  id: '/darshan',
+  path: '/darshan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookingRoute = BookingRouteImport.update({
+  id: '/booking',
+  path: '/booking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlertsRoute = AlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const KumbhdootMapRoute = KumbhdootMapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => KumbhdootRoute,
 } as any)
 const ApiTtsRoute = ApiTtsRouteImport.update({
   id: '/api/tts',
@@ -37,33 +127,150 @@ const ApiChatRoute = ApiChatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/alerts': typeof AlertsRoute
+  '/booking': typeof BookingRoute
+  '/darshan': typeof DarshanRoute
+  '/departments': typeof DepartmentsRoute
+  '/facilities': typeof FacilitiesRoute
+  '/faq': typeof FaqRoute
+  '/heritage': typeof HeritageRoute
+  '/kumbhdoot': typeof KumbhdootRouteWithChildren
+  '/lost-found': typeof LostFoundRoute
+  '/media': typeof MediaRoute
+  '/routes': typeof RoutesRoute
+  '/search': typeof SearchRoute
+  '/snan-calendar': typeof SnanCalendarRoute
+  '/sos': typeof SosRoute
   '/api/chat': typeof ApiChatRoute
   '/api/transcribe': typeof ApiTranscribeRoute
   '/api/tts': typeof ApiTtsRoute
+  '/kumbhdoot/map': typeof KumbhdootMapRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/alerts': typeof AlertsRoute
+  '/booking': typeof BookingRoute
+  '/darshan': typeof DarshanRoute
+  '/departments': typeof DepartmentsRoute
+  '/facilities': typeof FacilitiesRoute
+  '/faq': typeof FaqRoute
+  '/heritage': typeof HeritageRoute
+  '/kumbhdoot': typeof KumbhdootRouteWithChildren
+  '/lost-found': typeof LostFoundRoute
+  '/media': typeof MediaRoute
+  '/routes': typeof RoutesRoute
+  '/search': typeof SearchRoute
+  '/snan-calendar': typeof SnanCalendarRoute
+  '/sos': typeof SosRoute
   '/api/chat': typeof ApiChatRoute
   '/api/transcribe': typeof ApiTranscribeRoute
   '/api/tts': typeof ApiTtsRoute
+  '/kumbhdoot/map': typeof KumbhdootMapRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/alerts': typeof AlertsRoute
+  '/booking': typeof BookingRoute
+  '/darshan': typeof DarshanRoute
+  '/departments': typeof DepartmentsRoute
+  '/facilities': typeof FacilitiesRoute
+  '/faq': typeof FaqRoute
+  '/heritage': typeof HeritageRoute
+  '/kumbhdoot': typeof KumbhdootRouteWithChildren
+  '/lost-found': typeof LostFoundRoute
+  '/media': typeof MediaRoute
+  '/routes': typeof RoutesRoute
+  '/search': typeof SearchRoute
+  '/snan-calendar': typeof SnanCalendarRoute
+  '/sos': typeof SosRoute
   '/api/chat': typeof ApiChatRoute
   '/api/transcribe': typeof ApiTranscribeRoute
   '/api/tts': typeof ApiTtsRoute
+  '/kumbhdoot/map': typeof KumbhdootMapRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/chat' | '/api/transcribe' | '/api/tts'
+  fullPaths:
+    | '/'
+    | '/alerts'
+    | '/booking'
+    | '/darshan'
+    | '/departments'
+    | '/facilities'
+    | '/faq'
+    | '/heritage'
+    | '/kumbhdoot'
+    | '/lost-found'
+    | '/media'
+    | '/routes'
+    | '/search'
+    | '/snan-calendar'
+    | '/sos'
+    | '/api/chat'
+    | '/api/transcribe'
+    | '/api/tts'
+    | '/kumbhdoot/map'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/chat' | '/api/transcribe' | '/api/tts'
-  id: '__root__' | '/' | '/api/chat' | '/api/transcribe' | '/api/tts'
+  to:
+    | '/'
+    | '/alerts'
+    | '/booking'
+    | '/darshan'
+    | '/departments'
+    | '/facilities'
+    | '/faq'
+    | '/heritage'
+    | '/kumbhdoot'
+    | '/lost-found'
+    | '/media'
+    | '/routes'
+    | '/search'
+    | '/snan-calendar'
+    | '/sos'
+    | '/api/chat'
+    | '/api/transcribe'
+    | '/api/tts'
+    | '/kumbhdoot/map'
+  id:
+    | '__root__'
+    | '/'
+    | '/alerts'
+    | '/booking'
+    | '/darshan'
+    | '/departments'
+    | '/facilities'
+    | '/faq'
+    | '/heritage'
+    | '/kumbhdoot'
+    | '/lost-found'
+    | '/media'
+    | '/routes'
+    | '/search'
+    | '/snan-calendar'
+    | '/sos'
+    | '/api/chat'
+    | '/api/transcribe'
+    | '/api/tts'
+    | '/kumbhdoot/map'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AlertsRoute: typeof AlertsRoute
+  BookingRoute: typeof BookingRoute
+  DarshanRoute: typeof DarshanRoute
+  DepartmentsRoute: typeof DepartmentsRoute
+  FacilitiesRoute: typeof FacilitiesRoute
+  FaqRoute: typeof FaqRoute
+  HeritageRoute: typeof HeritageRoute
+  KumbhdootRoute: typeof KumbhdootRouteWithChildren
+  LostFoundRoute: typeof LostFoundRoute
+  MediaRoute: typeof MediaRoute
+  RoutesRoute: typeof RoutesRoute
+  SearchRoute: typeof SearchRoute
+  SnanCalendarRoute: typeof SnanCalendarRoute
+  SosRoute: typeof SosRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiTranscribeRoute: typeof ApiTranscribeRoute
   ApiTtsRoute: typeof ApiTtsRoute
@@ -71,12 +278,117 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sos': {
+      id: '/sos'
+      path: '/sos'
+      fullPath: '/sos'
+      preLoaderRoute: typeof SosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/snan-calendar': {
+      id: '/snan-calendar'
+      path: '/snan-calendar'
+      fullPath: '/snan-calendar'
+      preLoaderRoute: typeof SnanCalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/routes': {
+      id: '/routes'
+      path: '/routes'
+      fullPath: '/routes'
+      preLoaderRoute: typeof RoutesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media': {
+      id: '/media'
+      path: '/media'
+      fullPath: '/media'
+      preLoaderRoute: typeof MediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lost-found': {
+      id: '/lost-found'
+      path: '/lost-found'
+      fullPath: '/lost-found'
+      preLoaderRoute: typeof LostFoundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kumbhdoot': {
+      id: '/kumbhdoot'
+      path: '/kumbhdoot'
+      fullPath: '/kumbhdoot'
+      preLoaderRoute: typeof KumbhdootRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/heritage': {
+      id: '/heritage'
+      path: '/heritage'
+      fullPath: '/heritage'
+      preLoaderRoute: typeof HeritageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/facilities': {
+      id: '/facilities'
+      path: '/facilities'
+      fullPath: '/facilities'
+      preLoaderRoute: typeof FacilitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/departments': {
+      id: '/departments'
+      path: '/departments'
+      fullPath: '/departments'
+      preLoaderRoute: typeof DepartmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/darshan': {
+      id: '/darshan'
+      path: '/darshan'
+      fullPath: '/darshan'
+      preLoaderRoute: typeof DarshanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/booking': {
+      id: '/booking'
+      path: '/booking'
+      fullPath: '/booking'
+      preLoaderRoute: typeof BookingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alerts': {
+      id: '/alerts'
+      path: '/alerts'
+      fullPath: '/alerts'
+      preLoaderRoute: typeof AlertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/kumbhdoot/map': {
+      id: '/kumbhdoot/map'
+      path: '/map'
+      fullPath: '/kumbhdoot/map'
+      preLoaderRoute: typeof KumbhdootMapRouteImport
+      parentRoute: typeof KumbhdootRoute
     }
     '/api/tts': {
       id: '/api/tts'
@@ -102,8 +414,34 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface KumbhdootRouteChildren {
+  KumbhdootMapRoute: typeof KumbhdootMapRoute
+}
+
+const KumbhdootRouteChildren: KumbhdootRouteChildren = {
+  KumbhdootMapRoute: KumbhdootMapRoute,
+}
+
+const KumbhdootRouteWithChildren = KumbhdootRoute._addFileChildren(
+  KumbhdootRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AlertsRoute: AlertsRoute,
+  BookingRoute: BookingRoute,
+  DarshanRoute: DarshanRoute,
+  DepartmentsRoute: DepartmentsRoute,
+  FacilitiesRoute: FacilitiesRoute,
+  FaqRoute: FaqRoute,
+  HeritageRoute: HeritageRoute,
+  KumbhdootRoute: KumbhdootRouteWithChildren,
+  LostFoundRoute: LostFoundRoute,
+  MediaRoute: MediaRoute,
+  RoutesRoute: RoutesRoute,
+  SearchRoute: SearchRoute,
+  SnanCalendarRoute: SnanCalendarRoute,
+  SosRoute: SosRoute,
   ApiChatRoute: ApiChatRoute,
   ApiTranscribeRoute: ApiTranscribeRoute,
   ApiTtsRoute: ApiTtsRoute,
