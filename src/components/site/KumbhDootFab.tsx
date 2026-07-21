@@ -69,7 +69,8 @@ export function KumbhDootFab() {
     };
   }, []);
 
-  if (hideOnRoute && !open) return null;
+
+
 
   return (
     <>
