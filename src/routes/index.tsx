@@ -1,12 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { PageShell } from "@/components/site/PageShell";
-import { openKumbhDoot } from "@/components/site/KumbhDootFab";
 import { useT } from "@/i18n";
 import { SNAN_DATES, ALERTS } from "@/data/mock";
 import hero from "@/assets/hero-kumbh.jpg";
 import heroVideo from "@/assets/hero-kumbh.mp4.asset.json";
-import { ArrowRight, Calendar, MapPin, Bell, ShieldAlert, Sparkles } from "lucide-react";
+import { ArrowRight, Calendar, MapPin, Bell, ShieldAlert } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
