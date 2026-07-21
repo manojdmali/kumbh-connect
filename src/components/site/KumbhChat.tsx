@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { Mic, Send, Square, Volume2, VolumeX, Loader2, MapPin } from "lucide-react";
+import { Mic, Send, Square, Volume2, VolumeX, Loader2, MapPin, Trash2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useT } from "@/i18n";
@@ -8,6 +8,18 @@ import kumbhMark from "@/assets/kumbhdoot-bot.png";
 
 
 type Msg = { role: "user" | "assistant"; content: string; tool?: { name: string; facilityId?: string } };
+
+const STORAGE_KEY = "kumbhdoot:chat:v1";
+
+function loadMessages(): Msg[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch { return []; }
+}
 
 const suggestions: Record<string, string[]> = {
   en: ["When is the next Shahi Snan?", "Where is Ramkund and how do I reach it?", "I need medical help near me", "Best time for darshan tomorrow?"],
