@@ -35,7 +35,7 @@ function Home() {
             <div className="inline-flex items-center gap-2 rounded-full border border-brass/40 bg-white/5 backdrop-blur px-3 py-1 text-xs uppercase tracking-widest text-brass">
               <Sparkles className="h-3 w-3" /> {t("hero_kicker")}
             </div>
-            <h1 className="mt-6 font-display text-5xl sm:text-7xl lg:text-[5.5rem] leading-[1.05]">
+            <h1 className="mt-6 font-display text-4xl sm:text-5xl lg:text-[4.5rem] leading-[1.08]">
               <span className="brass-text">{t("hero_title")}</span>
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-primary-foreground/85">{t("hero_sub")}</p>
