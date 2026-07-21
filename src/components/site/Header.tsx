@@ -125,7 +125,7 @@ export function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-          <div className="hidden xs:flex sm:flex items-center rounded-full border border-border bg-card p-0.5 text-xs">
+          <div className="hidden sm:flex items-center rounded-full border border-border bg-card p-0.5 text-xs">
             {langs.map((l) => (
               <button
                 key={l.code}
