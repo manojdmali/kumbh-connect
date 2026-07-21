@@ -1,0 +1,234 @@
+import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
+import { Mic, Send, Square, Volume2, Loader2, MapPin } from "lucide-react";
+import { useT } from "@/i18n";
+import kumbhMark from "@/assets/kumbhdoot-mark.png";
+
+type Msg = { role: "user" | "assistant"; content: string; tool?: { name: string; facilityId?: string } };
+
+const suggestions: Record<string, string[]> = {
+  en: ["When is the next Shahi Snan?", "Where is Ramkund and how do I reach it?", "I need medical help near me", "Best time for darshan tomorrow?"],
+  mr: ["पुढील शाही स्नान कधी आहे?", "रामकुंडाला कसे पोहोचायचे?", "जवळपास वैद्यकीय मदत हवी", "उद्या दर्शनासाठी योग्य वेळ?"],
+  hi: ["अगला शाही स्नान कब है?", "रामकुंड कैसे पहुँचें?", "पास में चिकित्सा सहायता चाहिए", "कल दर्शन का सही समय?"],
+};
+
+export function KumbhChat({ compact = false }: { compact?: boolean }) {
+  const { t, lang } = useT();
+  const nav = useNavigate();
+  const [messages, setMessages] = useState<Msg[]>([]);
+  const [input, setInput] = useState("");
+  const [status, setStatus] = useState<"idle" | "streaming" | "listening" | "transcribing" | "speaking">("idle");
+  const [ttsOn, setTtsOn] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const mediaRef = useRef<{ recorder: MediaRecorder; chunks: Blob[]; stream: MediaStream } | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+  }, [messages, status]);
+
+  async function send(text: string) {
+    if (!text.trim() || status === "streaming") return;
+    const next: Msg[] = [...messages, { role: "user", content: text }];
+    setMessages(next);
+    setInput("");
+    setStatus("streaming");
+    const controller = new AbortController();
+    abortRef.current = controller;
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: next, lang }),
+        signal: controller.signal,
+      });
+      if (!res.ok || !res.body) throw new Error("Chat failed");
+      let assistant = "";
+      let toolCall: Msg["tool"] | undefined;
+      setMessages((m) => [...m, { role: "assistant", content: "" }]);
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buf = "";
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, { stream: true });
+        const lines = buf.split("\n");
+        buf = lines.pop() ?? "";
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          try {
+            const evt = JSON.parse(line);
+            if (evt.type === "text") {
+              assistant += evt.value;
+              setMessages((m) => { const c = [...m]; c[c.length - 1] = { role: "assistant", content: assistant, tool: toolCall }; return c; });
+            } else if (evt.type === "tool") {
+              toolCall = { name: evt.name, facilityId: evt.facilityId };
+              setMessages((m) => { const c = [...m]; c[c.length - 1] = { role: "assistant", content: assistant, tool: toolCall }; return c; });
+            }
+          } catch { /* ignore */ }
+        }
+      }
+      if (ttsOn && assistant.trim()) speak(assistant);
+    } catch (err) {
+      if ((err as Error).name !== "AbortError") {
+        setMessages((m) => [...m, { role: "assistant", content: "मला माफ करा, त्रुटी झाली. / Sorry, something went wrong." }]);
+      }
+    } finally {
+      setStatus("idle");
+      abortRef.current = null;
+    }
+  }
+
+  async function speak(text: string) {
+    try {
+      setStatus("speaking");
+      const res = await fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, lang }) });
+      if (!res.ok) throw new Error("TTS failed");
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      if (audioRef.current) audioRef.current.pause();
+      const audio = new Audio(url);
+      audioRef.current = audio;
+      audio.onended = () => setStatus("idle");
+      await audio.play();
+    } catch {
+      setStatus("idle");
+    }
+  }
+
+  async function toggleMic() {
+    if (status === "listening") {
+      mediaRef.current?.recorder.stop();
+      return;
+    }
+    if (status !== "idle") return;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const recorder = new MediaRecorder(stream);
+      const chunks: Blob[] = [];
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = async () => {
+        stream.getTracks().forEach((t) => t.stop());
+        setStatus("transcribing");
+        const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+        const fd = new FormData();
+        const ext = blob.type.includes("mp4") ? "mp4" : blob.type.includes("wav") ? "wav" : "webm";
+        fd.append("audio", blob, `voice.${ext}`);
+        fd.append("lang", lang);
+        try {
+          const res = await fetch("/api/transcribe", { method: "POST", body: fd });
+          const data = await res.json();
+          if (data.text) send(data.text);
+          else setStatus("idle");
+        } catch { setStatus("idle"); }
+      };
+      mediaRef.current = { recorder, chunks, stream };
+      recorder.start();
+      setStatus("listening");
+    } catch {
+      alert("Microphone permission denied");
+    }
+  }
+
+  const sugg = suggestions[lang] ?? suggestions.en;
+
+  return (
+    <div className={`flex flex-col rounded-2xl border bg-card shadow-elegant overflow-hidden ${compact ? "h-[560px]" : "h-[calc(100vh-9rem)] max-h-[720px]"}`}>
+      <div className="flex items-center gap-3 border-b bg-gradient-to-r from-indigo-night to-indigo-night/90 px-4 py-3 text-primary-foreground">
+        <img src={kumbhMark} alt="" width={36} height={36} className="rounded-full ring-2 ring-brass/60" />
+        <div>
+          <div className="font-display text-lg leading-tight">KumbhDoot</div>
+          <div className="text-[11px] opacity-70">
+            {status === "idle" && "Online · मराठी · हिन्दी · English"}
+            {status === "streaming" && "Thinking…"}
+            {status === "listening" && "Listening…"}
+            {status === "transcribing" && "Transcribing…"}
+            {status === "speaking" && "Speaking…"}
+          </div>
+        </div>
+        <button
+          onClick={() => setTtsOn((v) => !v)}
+          className={`ml-auto rounded-full p-2 text-xs ${ttsOn ? "bg-brass text-indigo-night" : "bg-white/10"}`}
+          title="Voice replies"
+        >
+          <Volume2 className="h-4 w-4" />
+        </button>
+      </div>
+
+      <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-5 space-y-4">
+        {messages.length === 0 && (
+          <div className="text-center pt-6">
+            <img src={kumbhMark} alt="" width={72} height={72} className="mx-auto rounded-full ring-2 ring-brass/40" />
+            <p className="mt-3 font-display text-2xl">{t("ask_kumbhdoot")}</p>
+            <p className="mt-1 text-sm text-muted-foreground">Ask by text or tap the mic to speak in Marathi, Hindi or English.</p>
+            <div className="mt-5 grid gap-2 sm:grid-cols-2 max-w-lg mx-auto text-left">
+              {sugg.map((s) => (
+                <button key={s} onClick={() => send(s)} className="rounded-lg border bg-background px-3 py-2 text-sm hover:border-accent hover:bg-accent/5">
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {messages.map((m, i) => (
+          <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start gap-3"}>
+            {m.role === "assistant" && <img src={kumbhMark} alt="" width={28} height={28} className="mt-1 h-7 w-7 rounded-full ring-1 ring-brass/40 shrink-0" />}
+            <div className={m.role === "user"
+              ? "max-w-[80%] rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 text-sm text-primary-foreground"
+              : "max-w-[85%] space-y-2"
+            }>
+              <div className="whitespace-pre-wrap text-sm leading-relaxed">
+                {m.content || (status === "streaming" && i === messages.length - 1 ? <span className="inline-flex gap-1"><Dot /><Dot delay={100} /><Dot delay={200} /></span> : "")}
+              </div>
+              {m.tool?.name === "open_facility_on_map" && m.tool.facilityId && (
+                <button
+                  onClick={() => nav({ to: "/facilities", search: { focus: m.tool!.facilityId! } })}
+                  className="inline-flex items-center gap-2 rounded-lg border border-accent/40 bg-accent/10 px-3 py-2 text-xs font-medium hover:bg-accent/20"
+                >
+                  <MapPin className="h-3.5 w-3.5 text-accent" />
+                  Open on facilities map
+                </button>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="border-t p-3">
+        <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="flex items-end gap-2">
+          <textarea
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input); } }}
+            rows={1}
+            placeholder={t("ask_kumbhdoot")}
+            className="flex-1 resize-none rounded-xl border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
+          />
+          <button
+            type="button"
+            onClick={toggleMic}
+            className={`rounded-xl p-2.5 shrink-0 ${status === "listening" ? "bg-destructive text-destructive-foreground animate-pulse" : "bg-secondary hover:bg-secondary/80"}`}
+            aria-label="Voice"
+            disabled={status === "streaming" || status === "transcribing"}
+          >
+            {status === "listening" ? <Square className="h-4 w-4" /> : status === "transcribing" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Mic className="h-4 w-4" />}
+          </button>
+          <button
+            type="submit"
+            disabled={!input.trim() || status === "streaming"}
+            className="rounded-xl bg-primary p-2.5 text-primary-foreground shrink-0 disabled:opacity-40"
+            aria-label="Send"
+          >
+            <Send className="h-4 w-4" />
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+function Dot({ delay = 0 }: { delay?: number }) {
+  return <span className="inline-block h-1.5 w-1.5 rounded-full bg-current animate-pulse" style={{ animationDelay: `${delay}ms` }} />;
+}
