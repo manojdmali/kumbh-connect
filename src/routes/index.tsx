@@ -117,14 +117,6 @@ function Home() {
           </div>
         </div>
       </section>
-
-      {chatOpen && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center sm:justify-center bg-black/60 p-3" onClick={() => setChatOpen(false)}>
-          <div onClick={(e) => e.stopPropagation()} className="w-full sm:max-w-2xl">
-            <KumbhChat compact />
-          </div>
-        </div>
-      )}
     </PageShell>
   );
 }
