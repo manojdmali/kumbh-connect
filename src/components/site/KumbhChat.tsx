@@ -179,12 +179,25 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
           <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start gap-3"}>
             {m.role === "assistant" && <img src={kumbhMark} alt="" width={28} height={28} className="mt-1 h-7 w-7 rounded-full ring-1 ring-brass/40 shrink-0" />}
             <div className={m.role === "user"
-              ? "max-w-[80%] rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 text-sm text-primary-foreground"
-              : "max-w-[85%] space-y-2"
+              ? "max-w-[85%] rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 text-[15px] leading-relaxed text-primary-foreground"
+              : "max-w-[88%] space-y-2"
             }>
-              <div className="whitespace-pre-wrap text-sm leading-relaxed">
-                {m.content || (status === "streaming" && i === messages.length - 1 ? <span className="inline-flex gap-1"><Dot /><Dot delay={100} /><Dot delay={200} /></span> : "")}
-              </div>
+              {m.content ? (
+                m.role === "assistant" ? (
+                  <div className="prose prose-sm max-w-none text-[15px] leading-[1.65] text-foreground
+                    prose-p:my-1.5 prose-headings:font-display prose-headings:mt-3 prose-headings:mb-1.5
+                    prose-strong:font-semibold prose-strong:text-foreground
+                    prose-ul:my-1.5 prose-ol:my-1.5 prose-li:my-0.5 prose-li:marker:text-accent
+                    prose-a:text-accent prose-a:underline-offset-2
+                    prose-code:rounded prose-code:bg-secondary prose-code:px-1 prose-code:py-0.5 prose-code:text-[13px] prose-code:before:content-none prose-code:after:content-none">
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
+                  </div>
+                ) : (
+                  <div className="whitespace-pre-wrap">{m.content}</div>
+                )
+              ) : (
+                status === "streaming" && i === messages.length - 1 ? <span className="inline-flex gap-1"><Dot /><Dot delay={100} /><Dot delay={200} /></span> : null
+              )}
               {m.tool?.name === "open_facility_on_map" && m.tool.facilityId && (
                 <button
                   onClick={() => nav({ to: "/facilities", search: { focus: m.tool!.facilityId! } })}
