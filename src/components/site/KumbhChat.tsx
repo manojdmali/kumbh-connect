@@ -219,15 +219,17 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
 
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-5 space-y-4">
         {messages.length === 0 && (
-          <div className="relative text-center pt-8 pb-6 px-4 rounded-2xl bg-gradient-to-br from-indigo-night/5 via-brass/10 to-accent/10 border border-brass/20 shadow-inner overflow-hidden">
-            <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top,_hsl(var(--accent)/0.12),_transparent_60%)]" />
+          <div className="group relative text-center pt-8 pb-6 px-4 rounded-2xl bg-gradient-to-br from-indigo-night/5 via-brass/10 to-accent/10 border border-brass/20 shadow-inner overflow-hidden transition-all duration-300 hover:shadow-elegant hover:border-brass/40">
+            <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top,_hsl(var(--accent)/0.12),_transparent_60%)] opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
             <div className="relative">
-              <img src={kumbhMark} alt="" width={72} height={72} className="mx-auto rounded-full ring-2 ring-brass/60 shadow-elegant" />
-              <p className="mt-4 font-display text-2xl text-indigo-night dark:text-foreground">{t("ask_kumbhdoot")}</p>
-              <p className="mt-2 text-sm text-foreground/70">Ask by text or tap the mic to speak in Marathi, Hindi or English.</p>
-              <div className="mt-5 grid gap-2 sm:grid-cols-2 max-w-lg mx-auto text-left">
+              <div className="mx-auto h-fit w-fit transition-transform duration-300 hover:scale-110 hover:rotate-2">
+                <img src={kumbhMark} alt="" width={72} height={72} className="rounded-full ring-2 ring-brass/60 shadow-elegant transition-shadow duration-300 hover:shadow-[0_0_28px_oklch(0.72_0.19_55/0.35)]" />
+              </div>
+              <p className="mt-5 font-deva text-2xl sm:text-3xl font-medium tracking-tight text-indigo-night dark:text-foreground transition-colors duration-300 hover:text-accent">{t("ask_kumbhdoot")}</p>
+              <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-foreground/70 max-w-md mx-auto">Ask by text or tap the mic to speak in Marathi, Hindi or English.</p>
+              <div className="mt-6 grid gap-2.5 sm:grid-cols-2 max-w-lg mx-auto text-left">
                 {sugg.map((s) => (
-                  <button key={s} onClick={() => send(s)} className="rounded-lg border border-border/60 bg-card/80 backdrop-blur px-3 py-2 text-sm text-foreground hover:border-accent hover:bg-accent/10 hover:text-accent-foreground transition-colors">
+                  <button key={s} onClick={() => send(s)} className="rounded-xl border border-border/60 bg-card/80 backdrop-blur px-3.5 py-2.5 text-sm text-foreground hover:border-accent hover:bg-accent/10 hover:text-accent-foreground hover:translate-x-1 hover:shadow-md transition-all duration-200">
                     {s}
                   </button>
                 ))}
