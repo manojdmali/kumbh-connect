@@ -35,9 +35,25 @@ export function KumbhDootFab() {
       }
       if (e.key === "Escape") setOpen(false);
     };
+    const PROMPT_RE = /(ask\s*kumbh?doot|kumbhdoot|कुंभदूत|कुंभदूता)/i;
     const onDocClick = (e: MouseEvent) => {
-      const el = (e.target as HTMLElement | null)?.closest?.("[data-kumbhdoot-open]");
-      if (el) {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      // Explicit opt-in wins.
+      if (target.closest("[data-kumbhdoot-open]")) {
+        e.preventDefault();
+        setOpen(true);
+        return;
+      }
+      // Ignore clicks inside the chat panel itself or the FAB.
+      if (target.closest("[data-kumbhdoot-root]")) return;
+      // Match any clickable element whose visible label mentions KumbhDoot.
+      const clickable = target.closest("button, a, [role='button']") as HTMLElement | null;
+      if (!clickable) return;
+      // Let real navigation links (e.g. header nav to /kumbhdoot pages) work normally.
+      if (clickable.tagName === "A" && (clickable as HTMLAnchorElement).getAttribute("href")) return;
+      const label = (clickable.getAttribute("aria-label") || clickable.textContent || "").trim();
+      if (label && PROMPT_RE.test(label)) {
         e.preventDefault();
         setOpen(true);
       }
