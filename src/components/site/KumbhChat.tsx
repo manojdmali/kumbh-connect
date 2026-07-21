@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { Mic, Send, Square, Volume2, VolumeX, Loader2, MapPin } from "lucide-react";
+import { Mic, Send, Square, Volume2, VolumeX, Loader2, MapPin, Trash2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useT } from "@/i18n";
@@ -8,6 +8,18 @@ import kumbhMark from "@/assets/kumbhdoot-bot.png";
 
 
 type Msg = { role: "user" | "assistant"; content: string; tool?: { name: string; facilityId?: string } };
+
+const STORAGE_KEY = "kumbhdoot:chat:v1";
+
+function loadMessages(): Msg[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch { return []; }
+}
 
 const suggestions: Record<string, string[]> = {
   en: ["When is the next Shahi Snan?", "Where is Ramkund and how do I reach it?", "I need medical help near me", "Best time for darshan tomorrow?"],
@@ -29,8 +41,30 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
+    setMessages(loadMessages());
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY) setMessages(loadMessages());
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  useEffect(() => {
+    try {
+      if (messages.length === 0) window.localStorage.removeItem(STORAGE_KEY);
+      else window.localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+    } catch { /* quota */ }
+  }, [messages]);
+
+  useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, status]);
+
+  function clearChat() {
+    if (status === "streaming") abortRef.current?.abort();
+    stopSpeaking();
+    setMessages([]);
+  }
 
   async function send(text: string) {
     if (!text.trim() || status === "streaming") return;
@@ -169,7 +203,19 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
         >
           <Volume2 className="h-4 w-4" />
         </button>
+        {messages.length > 0 && (
+          <button
+            onClick={clearChat}
+            className="rounded-full bg-white/10 p-2 text-xs hover:bg-white/20"
+            title="Clear conversation"
+            aria-label="Clear conversation"
+          >
+            <Trash2 className="h-4 w-4" />
+          </button>
+        )}
       </div>
+
+
 
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-5 space-y-4">
         {messages.length === 0 && (
