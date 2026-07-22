@@ -43,7 +43,7 @@ function Home() {
   return (
     <PageShell wide>
       {/* HERO */}
-      <section ref={heroRef} className="relative overflow-hidden">
+      <section ref={heroRef} className="relative overflow-hidden -mt-14 sm:-mt-16">
         <video
           ref={videoRef}
           src={inView ? heroVideo.url : undefined}
