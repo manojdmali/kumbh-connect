@@ -43,7 +43,7 @@ function Home() {
   return (
     <PageShell wide>
       {/* HERO */}
-      <section ref={heroRef} className="relative overflow-hidden">
+      <section ref={heroRef} className="relative overflow-hidden -mt-14 sm:-mt-16">
         <video
           ref={videoRef}
           src={inView ? heroVideo.url : undefined}
@@ -65,7 +65,7 @@ function Home() {
         {[15, 32, 55, 72, 88].map((x, i) => (
           <span key={i} className="absolute h-2 w-2 rounded-full bg-brass diya-glow animate-float" style={{ left: `${x}%`, bottom: `${20 + (i % 3) * 12}%`, animationDelay: `${i * 0.7}s` }} />
         ))}
-        <div className="relative flex min-h-[60vh] sm:min-h-[70vh] items-end justify-center">
+        <div className="relative flex min-h-[70vh] sm:min-h-[80vh] items-end justify-center pt-14 sm:pt-16">
           <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-4 pb-6">
             <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/30 px-5 py-3 text-sm text-primary-foreground backdrop-blur">
               <div className="flex items-center gap-2 text-brass">

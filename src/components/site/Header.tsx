@@ -90,9 +90,10 @@ export function Header() {
 
   return (
     <header
-      className="sticky top-0 z-30 border-b border-border/60 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70"
+      className="sticky top-0 z-30 border-b border-white/10 bg-gradient-to-b from-indigo-night/70 via-indigo-night/40 to-transparent text-primary-foreground backdrop-blur-md supports-[backdrop-filter]:bg-indigo-night/30"
       style={{ paddingTop: "env(safe-area-inset-top)" }}
     >
+
       <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center gap-3 px-3 sm:px-4">
         <Link to="/" className="flex items-center gap-2 shrink-0 min-w-0">
           <img src={kumbhMark} alt="" width={36} height={36} className="h-9 w-9 rounded-full ring-1 ring-brass/40" />
