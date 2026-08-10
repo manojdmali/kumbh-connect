@@ -39,6 +39,18 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
   const abortRef = useRef<AbortController | null>(null);
   const mediaRef = useRef<{ recorder: MediaRecorder; chunks: Blob[]; stream: MediaStream } | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const sendRef = useRef<(text: string) => void>(() => {});
+
+  // Allow any part of the portal (e.g. the map's "share live location") to ask KumbhDoot
+  useEffect(() => {
+    const onAsk = (e: Event) => {
+      const detail = (e as CustomEvent<AskDetail>).detail;
+      if (!detail?.text || !claimAsk(detail.id)) return;
+      sendRef.current(detail.text);
+    };
+    window.addEventListener("kumbhdoot:ask", onAsk as EventListener);
+    return () => window.removeEventListener("kumbhdoot:ask", onAsk as EventListener);
+  }, []);
 
   useEffect(() => {
     setMessages(loadMessages());
