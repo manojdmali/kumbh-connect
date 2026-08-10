@@ -86,3 +86,104 @@ export function knowledgeSummary() {
     routes: ["Blue shuttle: Nashik Road Station → Ramkund every 8 min", "Green shuttle: Trimbakeshwar → Kalaram Temple"],
   };
 }
+
+/* ============================================================
+   Content sourced from the NTKMA POC brief (menu + content set)
+   ============================================================ */
+
+// Live ticker advisories shown across the portal
+export const TICKER = [
+  { t: "Crowd at Ramkund Ghat", v: "Moderate · 58%", s: "warn" },
+  { t: "Traffic", v: "Diversion at Dwarka Circle until 11:00", s: "warn" },
+  { t: "Weather · Nashik", v: "27°C, light clouds", s: "info" },
+  { t: "Godavari level", v: "Normal", s: "ok" },
+  { t: "Next Amrut Snan", v: "31 Aug 2027", s: "info" },
+  { t: "Shuttle S2 (P3 → Ramkund)", v: "every 7 min", s: "ok" },
+  { t: "Advisory", v: "Carry ID & note your gate number", s: "crit" },
+] as const;
+
+// Official mela window
+export const MELA_PERIOD = {
+  full: "31 Oct 2026 – 24 Jul 2028",
+  major: "15 Jun – 30 Sep 2027",
+  scale: "12 crore+ pilgrims expected",
+};
+
+// Persona-aware quick access
+export type TileKey =
+  | "reach" | "snan" | "live" | "near" | "emg" | "faq" | "vr" | "admin" | "reg" | "vol";
+
+export const TILE_DEFS: Record<TileKey, { title: string; sub: string; to: string }> = {
+  reach: { title: "How to Reach", sub: "Air · Rail · Road", to: "/routes" },
+  snan: { title: "Snan Dates & Timings", sub: "Bathing windows", to: "/snan-calendar" },
+  live: { title: "Live Updates", sub: "Crowd · traffic", to: "/alerts" },
+  near: { title: "Facilities Near Me", sub: "Around you", to: "/facilities" },
+  emg: { title: "Emergency Contacts", sub: "One-tap help", to: "/sos" },
+  faq: { title: "Notices & FAQs", sub: "Get answers", to: "/faq" },
+  vr: { title: "Virtual Darshan", sub: "360° & live", to: "/darshan" },
+  admin: { title: "MIS Dashboard", sub: "Operations", to: "/admin/mis" },
+  reg: { title: "Vendor Registration", sub: "Apply & manage", to: "/notices" },
+  vol: { title: "Volunteer Desk", sub: "Tasks & shifts", to: "/departments" },
+};
+
+export const PERSONAS: { id: string; greet: string; sub: string; tiles: TileKey[] }[] = [
+  { id: "Pilgrim", greet: "Namaste, Pilgrim", sub: "Your most-used services, surfaced first for your journey.", tiles: ["reach", "snan", "near", "emg", "vr", "faq"] },
+  { id: "Tourist", greet: "Welcome, traveller", sub: "Discover, navigate and experience the Kumbh with ease.", tiles: ["reach", "vr", "near", "snan", "faq", "emg"] },
+  { id: "Sadhu", greet: "Pranam", sub: "Akhara schedules, ghat access and ritual timings up front.", tiles: ["snan", "vr", "near", "reach", "emg", "faq"] },
+  { id: "Volunteer", greet: "Thank you for serving", sub: "Your shifts, tasks and the help desks you support.", tiles: ["vol", "live", "near", "emg", "faq", "reach"] },
+  { id: "Official", greet: "Welcome, Officer", sub: "Operational tools and the live command picture, first.", tiles: ["admin", "live", "emg", "near", "faq", "reach"] },
+  { id: "Vendor", greet: "Welcome, partner", sub: "Registration, licences and your stall logistics.", tiles: ["reg", "near", "live", "faq", "reach", "emg"] },
+];
+
+// Official notices / documents (CMS published)
+export type Notice = {
+  id: string; d: string; m: string; cat: "Tender" | "GR" | "Press" | "Advisory";
+  title: string; dept: string; langs: string; featured: boolean;
+};
+
+export const NOTICES: Notice[] = [
+  { id: "N-101", d: "12", m: "Jun", cat: "Tender", title: "EoI for sanitation services in Sector 4", dept: "Sanitation Dept", langs: "English / Marathi", featured: true },
+  { id: "N-102", d: "10", m: "Jun", cat: "GR", title: "Traffic plan & one-way routes for Amrut Snan days", dept: "Police / Traffic", langs: "Marathi", featured: true },
+  { id: "N-103", d: "08", m: "Jun", cat: "Press", title: "NTKMA briefs media on digital ecosystem readiness", dept: "Public Relations Office", langs: "Hindi / English", featured: false },
+  { id: "N-104", d: "05", m: "Jun", cat: "Advisory", title: "Health advisory: heat & hydration during major period", dept: "Health Dept", langs: "All languages", featured: false },
+  { id: "N-105", d: "02", m: "Jun", cat: "Tender", title: "RFP 04/2026 — Web Portal & Mobile Application", dept: "IT Cell", langs: "English", featured: true },
+  { id: "N-106", d: "28", m: "May", cat: "GR", title: "Vendor licensing & rate-list display norms", dept: "Markets Dept", langs: "Marathi", featured: false },
+  { id: "N-107", d: "24", m: "May", cat: "Advisory", title: "Akhara procession route & timing notification", dept: "Mela Authority", langs: "Marathi / Hindi", featured: false },
+  { id: "N-108", d: "18", m: "May", cat: "Press", title: "Park-&-Ride capacity raised to 42,000 vehicles", dept: "Transport Dept", langs: "English / Marathi", featured: false },
+];
+
+// Travel — how to reach
+export const TRAVEL_MODES = [
+  { mode: "By Air", detail: "Nashik (Ozar) Airport — 24 km. Seasonal Kumbh flights from Mumbai, Delhi, Ahmedabad, Hyderabad. Prepaid taxi and shuttle S5 to Central Camp every 20 min." },
+  { mode: "By Rail", detail: "Nashik Road & Devlali stations with 180+ special Kumbh trains. Holding areas, free drinking water and shuttle S1 to Ramkund every 8 min." },
+  { mode: "By Road", detail: "NH-160 (Mumbai–Agra) and Samruddhi Expressway. MSRTC runs 1,200 extra buses from Mumbai, Pune, Chh. Sambhajinagar and Shirdi." },
+];
+
+export const PARK_RIDE = [
+  { id: "P1", name: "Pathardi Parking", bays: 3100, status: "Filling", shuttle: "S3 → Ramkund · 8 min" },
+  { id: "P2", name: "Dwarka Circle Lot", bays: 1800, status: "Available", shuttle: "S4 → Kalaram · 10 min" },
+  { id: "P3", name: "Tapovan Park-&-Ride", bays: 2400, status: "Available", shuttle: "S2 → Ramkund · 7 min" },
+  { id: "P4", name: "Satpur Ground", bays: 3800, status: "Available", shuttle: "S6 → Gangapur Ghat · 12 min" },
+  { id: "P5", name: "Trimbak Road Overflow", bays: 5200, status: "Available", shuttle: "S7 → Trimbakeshwar · 15 min" },
+];
+
+// Simhastha timeline (Info Hub)
+export const TIMELINE = [
+  { year: "Ancient", title: "Samudra Manthan", body: "Drops of amrit fall at Nashik, Prayagraj, Haridwar and Ujjain — the four Kumbh cities." },
+  { year: "8th c.", title: "Adi Shankaracharya", body: "The akhara tradition is formalised, giving the Simhastha its monastic processions." },
+  { year: "1789", title: "First recorded clash & reform", body: "Ghat allocation between Vaishnav and Shaiva akharas is codified at Ramkund and Trimbakeshwar." },
+  { year: "2015", title: "Simhastha 2015", body: "Nearly 1 crore pilgrims bathed across the three Shahi Snans with the first digital crowd-monitoring pilot." },
+  { year: "2027", title: "Simhastha 2027", body: "A fully digital Kumbh — AI assistance, GIS facilities, real-time MIS and multilingual citizen services." },
+];
+
+// Emergency directory
+export const EMERGENCY_CONTACTS = [
+  { name: "Police Control Room", num: "100" },
+  { name: "Medical / Ambulance", num: "108" },
+  { name: "Fire & Rescue", num: "101" },
+  { name: "Mela Control Room", num: "1800-233-2422" },
+  { name: "Women Helpline", num: "1091" },
+  { name: "Child Helpline", num: "1098" },
+  { name: "Disaster Management", num: "1077" },
+  { name: "Tourist Helpline", num: "1363" },
+];

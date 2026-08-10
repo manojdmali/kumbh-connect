@@ -138,7 +138,7 @@ html[lang="mr"] body, html[lang="hi"] body { font-family: var(--font-deva); }
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
   }
-  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; }
 }
 
 /* Utility: mandala background */
