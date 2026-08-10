@@ -161,3 +161,25 @@ html[lang="mr"] body, html[lang="hi"] body { font-family: var(--font-deva); }
   50% { transform: translateY(-10px) rotate(2deg); opacity: 1; }
 }
 .animate-float { animation: float-diya 4s ease-in-out infinite; }
+
+/* Auto-scrolling image marquee with edge fades */
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 38s linear infinite;
+}
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+@media (max-width: 640px) {
+  .marquee-track { animation-duration: 26s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
