@@ -92,7 +92,7 @@ export function Header() {
 
   return (
     <header
-      className="sticky top-0 z-30 border-b border-white/10 bg-gradient-to-b from-indigo-night/70 via-indigo-night/40 to-transparent text-primary-foreground backdrop-blur-md supports-[backdrop-filter]:bg-indigo-night/30"
+      className="sticky top-0 z-50 border-b border-brass/20 bg-indigo-night/95 text-primary-foreground backdrop-blur-md supports-[backdrop-filter]:bg-indigo-night/85"
       style={{ paddingTop: "env(safe-area-inset-top)" }}
     >
 
