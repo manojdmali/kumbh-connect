@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { PageShell } from "@/components/site/PageShell";
+import { PageHead } from "@/components/site/PageHead";
 import { NOTICES } from "@/data/mock";
 import { FileText, Search, Download, Star } from "lucide-react";
 
@@ -35,13 +36,7 @@ function NoticesPage() {
 
   return (
     <PageShell>
-      <header className="mb-8">
-        <div className="text-xs uppercase tracking-widest text-accent">Documents & Notices · CMS</div>
-        <h1 className="mt-2 font-display text-4xl sm:text-5xl">Official departmental updates</h1>
-        <p className="mt-3 max-w-2xl text-muted-foreground">
-          Tenders, GRs, circulars and press releases — published through a Create → Review → Approve → Publish workflow.
-        </p>
-      </header>
+      <PageHead id="notices" />
 
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="flex flex-1 items-center gap-2 rounded-xl border bg-card px-3 py-2.5">

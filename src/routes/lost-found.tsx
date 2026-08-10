@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
+import { PageHead } from "@/components/site/PageHead";
 import { LOST_FOUND } from "@/data/mock";
 import { useState } from "react";
 import { Upload, Search, CheckCircle2 } from "lucide-react";
@@ -17,10 +18,7 @@ function LostFound() {
   const list = LOST_FOUND.filter((l) => (l.desc + l.location + l.type + l.id).toLowerCase().includes(q.toLowerCase()));
   return (
     <PageShell>
-      <header className="mb-10">
-        <div className="text-xs uppercase tracking-widest text-accent">Lost & Found</div>
-        <h1 className="mt-2 font-display text-5xl">Reunions in real time.</h1>
-      </header>
+      <PageHead id="lostfound" />
       <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
         <div>
           <div className="mb-3 flex items-center gap-2 rounded-full border bg-card px-3 py-2">

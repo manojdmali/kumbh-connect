@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
+import { PageHead } from "@/components/site/PageHead";
 import { Bus, Car, TrainFront, Plane, ArrowRight } from "lucide-react";
 import { PARK_RIDE, TRAVEL_MODES } from "@/data/mock";
 
@@ -27,10 +28,7 @@ const parking = [
 function RoutesPage() {
   return (
     <PageShell>
-      <header className="mb-10">
-        <div className="text-xs uppercase tracking-widest text-accent">Route & Parking Guidance</div>
-        <h1 className="mt-2 font-display text-5xl">Move through Nashik with ease.</h1>
-      </header>
+      <PageHead id="routes" />
       <section className="mb-12">
         <h2 className="mb-4 font-display text-2xl">Shuttle routes</h2>
         <div className="grid gap-4 md:grid-cols-3">

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
+import { PageHead } from "@/components/site/PageHead";
 import { ALERTS } from "@/data/mock";
 import { AlertTriangle, Info } from "lucide-react";
 
@@ -14,10 +15,7 @@ export const Route = createFileRoute("/alerts")({
 function Alerts() {
   return (
     <PageShell>
-      <header className="mb-10">
-        <div className="text-xs uppercase tracking-widest text-accent">Alerts & Advisories</div>
-        <h1 className="mt-2 font-display text-5xl">Stay a step ahead.</h1>
-      </header>
+      <PageHead id="alerts" />
       <div className="space-y-3">
         {ALERTS.map((a) => {
           const isHigh = a.severity === "high";

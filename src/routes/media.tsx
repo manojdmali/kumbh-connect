@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
+import { PageHead } from "@/components/site/PageHead";
 import { NEWS } from "@/data/mock";
 import h1 from "@/assets/heritage-1.jpg";
 import h2 from "@/assets/heritage-2.jpg";
@@ -19,10 +20,7 @@ export const Route = createFileRoute("/media")({
 function Media() {
   return (
     <PageShell>
-      <header className="mb-10">
-        <div className="text-xs uppercase tracking-widest text-accent">News & Media Gallery</div>
-        <h1 className="mt-2 font-display text-5xl">In the news.</h1>
-      </header>
+      <PageHead id="media" />
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {NEWS.map((n, i) => (
           <article key={n.id} className="group overflow-hidden rounded-2xl border bg-card">
