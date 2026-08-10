@@ -244,6 +244,9 @@ function Home() {
           </div>
         </div>
       </section>
+
+      <LiveDarshanSection />
     </PageShell>
+
   );
 }
