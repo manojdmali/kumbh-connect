@@ -82,6 +82,42 @@ function RoutesPage() {
           </table>
         </div>
       </section>
+      <section className="mb-12">
+        <h2 className="mb-4 font-display text-2xl">Park-&-Ride lots (P1–P5)</h2>
+        <p className="mb-4 max-w-3xl text-sm text-muted-foreground">
+          On peak Amrut Snan days private vehicles are stopped at these lots and free shuttles run to the ghats every 7–15 minutes.
+        </p>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {PARK_RIDE.map((p) => (
+            <div key={p.id} className="rounded-2xl border bg-card p-5">
+              <div className="flex items-center gap-2">
+                <span className="rounded-lg bg-accent/10 px-2 py-1 font-display text-sm text-accent">{p.id}</span>
+                <div className="font-medium">{p.name}</div>
+              </div>
+              <div className="mt-3 text-sm text-muted-foreground">{p.bays.toLocaleString()} bays</div>
+              <div className="mt-1 text-sm text-muted-foreground">Shuttle {p.shuttle}</div>
+              <span className={`mt-3 inline-block rounded-full px-2 py-0.5 text-xs ${p.status === "Filling" ? "bg-accent/15 text-accent" : "bg-secondary text-secondary-foreground"}`}>{p.status}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mb-12">
+        <h2 className="mb-4 font-display text-2xl">How to reach Nashik–Trimbakeshwar</h2>
+        <div className="grid gap-4 md:grid-cols-3">
+          {TRAVEL_MODES.map((m, i) => {
+            const Icon = [Plane, TrainFront, Bus][i] ?? Car;
+            return (
+              <div key={m.mode} className="rounded-2xl border bg-card p-5">
+                <Icon className="h-5 w-5 text-accent" />
+                <div className="mt-3 font-medium">{m.mode}</div>
+                <p className="mt-1 text-sm text-muted-foreground">{m.detail}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       <section className="grid gap-4 md:grid-cols-3 text-sm">
         <div className="rounded-2xl border bg-card p-5"><TrainFront className="h-5 w-5 text-accent" /><div className="mt-3 font-medium">By Train</div><p className="mt-1 text-muted-foreground">Extra halts at Nashik Road & Devlali stations. Free shuttle to Ramkund every 8 min.</p></div>
         <div className="rounded-2xl border bg-card p-5"><Car className="h-5 w-5 text-accent" /><div className="mt-3 font-medium">By Car</div><p className="mt-1 text-muted-foreground">Vehicles restricted within 3 km of Ramkund on Shahi Snan days. Park at Tapovan or Adgaon.</p></div>
