@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
-import { Bus, Car, TrainFront, ArrowRight } from "lucide-react";
+import { Bus, Car, TrainFront, Plane, ArrowRight } from "lucide-react";
+import { PARK_RIDE, TRAVEL_MODES } from "@/data/mock";
 
 export const Route = createFileRoute("/routes")({
   head: () => ({ meta: [
