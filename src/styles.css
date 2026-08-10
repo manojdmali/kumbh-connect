@@ -183,3 +183,12 @@ html[lang="mr"] body, html[lang="hi"] body { font-family: var(--font-deva); }
   .marquee-track { animation: none; }
 }
 
+
+/* Leaflet marker pulse for the focused facility */
+@keyframes kd-pulse {
+  0% { box-shadow: 0 4px 10px rgba(0,0,0,.35), 0 0 0 0 rgba(226,112,26,.55); }
+  70% { box-shadow: 0 4px 10px rgba(0,0,0,.35), 0 0 0 14px rgba(226,112,26,0); }
+  100% { box-shadow: 0 4px 10px rgba(0,0,0,.35), 0 0 0 0 rgba(226,112,26,0); }
+}
+.leaflet-container { font: inherit; background: oklch(0.92 0.02 90); }
+.leaflet-container .leaflet-control-attribution { font-size: 10px; }
