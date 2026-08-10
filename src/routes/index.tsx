@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { PageShell } from "@/components/site/PageShell";
 import { useT } from "@/i18n";
-import { SNAN_DATES, ALERTS } from "@/data/mock";
+import { SNAN_DATES, ALERTS, TICKER, PERSONAS, TILE_DEFS, MELA_PERIOD } from "@/data/mock";
 import hero from "@/assets/hero-kumbh.jpg";
 import heroVideo from "@/assets/hero-kumbh.mp4.asset.json";
 import { ArrowRight, Calendar, MapPin, Bell, ShieldAlert } from "lucide-react";
@@ -16,9 +16,29 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
+function useCountdown(target: string) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return useMemo(() => {
+    const diff = Math.max(0, new Date(`${target}T04:00:00`).getTime() - now);
+    const s = Math.floor(diff / 1000);
+    return {
+      d: Math.floor(s / 86400),
+      h: Math.floor((s % 86400) / 3600),
+      m: Math.floor((s % 3600) / 60),
+      s: s % 60,
+    };
+  }, [now, target]);
+}
+
 function Home() {
   const { t } = useT();
   const next = SNAN_DATES[0];
+  const cd = useCountdown(next.date);
+  const [persona, setPersona] = useState(PERSONAS[0]);
   const heroRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [inView, setInView] = useState(false);
@@ -63,14 +83,14 @@ function Home() {
         />
 
 
-        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, oklch(0.198 0.06 275 / 0.35) 0%, oklch(0.14 0.06 275 / 0.9) 100%)" }} />
+        <div className="absolute inset-0" style={{ background: "var(--gradient-hero)" }} />
         {/* floating diyas */}
         {[15, 32, 55, 72, 88].map((x, i) => (
           <span key={i} className="absolute h-2 w-2 rounded-full bg-brass diya-glow animate-float" style={{ left: `${x}%`, bottom: `${20 + (i % 3) * 12}%`, animationDelay: `${i * 0.7}s` }} />
         ))}
         <div className="relative h-full flex items-end justify-center">
           <div className="absolute inset-x-0 bottom-0 mx-auto max-w-7xl px-4 pb-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/30 px-5 py-3 text-sm text-primary-foreground backdrop-blur">
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-black/35 px-5 py-3 text-sm text-primary-foreground backdrop-blur">
               <div className="flex items-center gap-2 text-brass">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brass opacity-75" />
@@ -78,15 +98,83 @@ function Home() {
                 </span>
                 {t("live_now")}
               </div>
-              <div className="flex flex-wrap items-center gap-4 text-primary-foreground/90">
-                <span>Next Shahi Snan · <b className="text-brass">{next.name}</b> · {next.date}</span>
+              <div className="flex flex-wrap items-center gap-3 text-primary-foreground/90">
+                <span>Next Amrut Snan · <b className="text-brass">{next.name}</b></span>
                 <span className="hidden sm:inline text-white/30">|</span>
-                <span className="text-primary-foreground/70">1.2 Cr pilgrims expected · {ALERTS.length} advisories active</span>
+                <span className="flex items-center gap-2 font-display tabular-nums">
+                  {([["Days", cd.d], ["Hrs", cd.h], ["Min", cd.m], ["Sec", cd.s]] as const).map(([label, v]) => (
+                    <span key={label} className="rounded-lg bg-white/10 px-2 py-1 text-center">
+                      <b className="block text-base leading-none text-brass">{String(v).padStart(2, "0")}</b>
+                      <span className="text-[10px] uppercase tracking-wider text-primary-foreground/70">{label}</span>
+                    </span>
+                  ))}
+                </span>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      {/* LIVE TICKER */}
+      <div className="border-y bg-card">
+        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5">
+          <span className="shrink-0 rounded-full bg-destructive px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-destructive-foreground">Live</span>
+          <div className="relative flex-1 overflow-hidden">
+          <div className="flex gap-8 whitespace-nowrap text-xs sm:text-sm animate-[ticker_38s_linear_infinite]">
+            {[...TICKER, ...TICKER].map((k, i) => (
+              <span key={i} className="flex items-center gap-1.5">
+                <span className={`h-1.5 w-1.5 rounded-full ${k.s === "crit" ? "bg-destructive" : k.s === "warn" ? "bg-accent" : "bg-river"}`} />
+                <span className="text-muted-foreground">{k.t}</span>
+                <b className="font-medium">{k.v}</b>
+              </span>
+            ))}
+          </div>
+          </div>
+        </div>
+      </div>
+      <style>{`@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}`}</style>
+
+      {/* PERSONA QUICK ACCESS */}
+      <section className="mx-auto max-w-7xl px-4 pt-12">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="mr-1 text-xs uppercase tracking-widest text-muted-foreground">I am a</span>
+          {PERSONAS.map((p) => (
+            <button
+              key={p.id}
+              onClick={() => setPersona(p)}
+              className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                persona.id === p.id ? "border-transparent bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {p.id}
+            </button>
+          ))}
+        </div>
+        <div className="mt-6">
+          <h2 className="font-display text-3xl">{persona.greet}</h2>
+          <p className="mt-1 text-muted-foreground">{persona.sub}</p>
+          <div className="mt-2 text-xs text-muted-foreground">
+            Mela period {MELA_PERIOD.full} · Major period {MELA_PERIOD.major} · {MELA_PERIOD.scale}
+          </div>
+        </div>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {persona.tiles.map((k) => {
+            const tile = TILE_DEFS[k];
+            return (
+              <Link key={k} to={tile.to} className="group flex items-center gap-3 rounded-2xl border bg-card p-4 transition-all hover:-translate-y-0.5 hover:shadow-md">
+                <span className="h-10 w-1.5 rounded-full" style={{ background: "var(--gradient-dawn)" }} />
+                <div className="min-w-0 flex-1">
+                  <div className="font-medium">{tile.title}</div>
+                  <div className="text-xs text-muted-foreground">{tile.sub}</div>
+                </div>
+                <ArrowRight className="h-4 w-4 text-accent transition-transform group-hover:translate-x-1" />
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+
 
       {/* QUICK ACCESS */}
       <section className="mandala-bg">

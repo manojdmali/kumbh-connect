@@ -13,6 +13,7 @@ import { Route as SosRouteImport } from './routes/sos'
 import { Route as SnanCalendarRouteImport } from './routes/snan-calendar'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as RoutesRouteImport } from './routes/routes'
+import { Route as NoticesRouteImport } from './routes/notices'
 import { Route as MobileRouteImport } from './routes/mobile'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as LostFoundRouteImport } from './routes/lost-found'
@@ -52,6 +53,11 @@ const SearchRoute = SearchRouteImport.update({
 const RoutesRoute = RoutesRouteImport.update({
   id: '/routes',
   path: '/routes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoticesRoute = NoticesRouteImport.update({
+  id: '/notices',
+  path: '/notices',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MobileRoute = MobileRouteImport.update({
@@ -168,6 +174,7 @@ export interface FileRoutesByFullPath {
   '/lost-found': typeof LostFoundRoute
   '/media': typeof MediaRoute
   '/mobile': typeof MobileRouteWithChildren
+  '/notices': typeof NoticesRoute
   '/routes': typeof RoutesRoute
   '/search': typeof SearchRoute
   '/snan-calendar': typeof SnanCalendarRoute
@@ -194,6 +201,7 @@ export interface FileRoutesByTo {
   '/lost-found': typeof LostFoundRoute
   '/media': typeof MediaRoute
   '/mobile': typeof MobileRouteWithChildren
+  '/notices': typeof NoticesRoute
   '/routes': typeof RoutesRoute
   '/search': typeof SearchRoute
   '/snan-calendar': typeof SnanCalendarRoute
@@ -221,6 +229,7 @@ export interface FileRoutesById {
   '/lost-found': typeof LostFoundRoute
   '/media': typeof MediaRoute
   '/mobile': typeof MobileRouteWithChildren
+  '/notices': typeof NoticesRoute
   '/routes': typeof RoutesRoute
   '/search': typeof SearchRoute
   '/snan-calendar': typeof SnanCalendarRoute
@@ -249,6 +258,7 @@ export interface FileRouteTypes {
     | '/lost-found'
     | '/media'
     | '/mobile'
+    | '/notices'
     | '/routes'
     | '/search'
     | '/snan-calendar'
@@ -275,6 +285,7 @@ export interface FileRouteTypes {
     | '/lost-found'
     | '/media'
     | '/mobile'
+    | '/notices'
     | '/routes'
     | '/search'
     | '/snan-calendar'
@@ -301,6 +312,7 @@ export interface FileRouteTypes {
     | '/lost-found'
     | '/media'
     | '/mobile'
+    | '/notices'
     | '/routes'
     | '/search'
     | '/snan-calendar'
@@ -328,6 +340,7 @@ export interface RootRouteChildren {
   LostFoundRoute: typeof LostFoundRoute
   MediaRoute: typeof MediaRoute
   MobileRoute: typeof MobileRouteWithChildren
+  NoticesRoute: typeof NoticesRoute
   RoutesRoute: typeof RoutesRoute
   SearchRoute: typeof SearchRoute
   SnanCalendarRoute: typeof SnanCalendarRoute
@@ -368,6 +381,13 @@ declare module '@tanstack/react-router' {
       path: '/routes'
       fullPath: '/routes'
       preLoaderRoute: typeof RoutesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notices': {
+      id: '/notices'
+      path: '/notices'
+      fullPath: '/notices'
+      preLoaderRoute: typeof NoticesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mobile': {
@@ -549,6 +569,7 @@ const rootRouteChildren: RootRouteChildren = {
   LostFoundRoute: LostFoundRoute,
   MediaRoute: MediaRoute,
   MobileRoute: MobileRouteWithChildren,
+  NoticesRoute: NoticesRoute,
   RoutesRoute: RoutesRoute,
   SearchRoute: SearchRoute,
   SnanCalendarRoute: SnanCalendarRoute,

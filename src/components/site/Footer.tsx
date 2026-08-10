@@ -7,7 +7,7 @@ export function Footer() {
     { title: t("nav_snan"), links: [["/snan-calendar", t("nav_snan")], ["/heritage", t("nav_heritage")], ["/darshan", t("nav_darshan")]] },
     { title: t("nav_facilities"), links: [["/facilities", t("nav_facilities")], ["/routes", t("nav_routes")], ["/booking", t("nav_booking")]] },
     { title: t("nav_alerts"), links: [["/alerts", t("nav_alerts")], ["/lost-found", t("nav_lostfound")], ["/sos", t("nav_sos")]] },
-    { title: "Info", links: [["/media", t("nav_media")], ["/departments", t("nav_departments")], ["/faq", t("nav_faq")]] },
+    { title: "Info", links: [["/media", t("nav_media")], ["/notices", t("nav_notices")], ["/departments", t("nav_departments")], ["/faq", t("nav_faq")]] },
   ] as const;
   return (
     <footer className="mt-24 border-t bg-indigo-night text-primary-foreground">

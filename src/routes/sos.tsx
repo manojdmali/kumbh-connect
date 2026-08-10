@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
 import { Phone, MapPin, Hospital, Flame, Shield, Radio } from "lucide-react";
 import { useState } from "react";
+import { EMERGENCY_CONTACTS } from "@/data/mock";
 
 export const Route = createFileRoute("/sos")({
   head: () => ({ meta: [
@@ -64,6 +65,18 @@ function SOS() {
           </button>
         </div>
       </div>
+
+      <section className="mt-12">
+        <h2 className="mb-4 font-display text-2xl">Full emergency directory</h2>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {EMERGENCY_CONTACTS.map((c) => (
+            <a key={c.num} href={`tel:${c.num.replace(/\D/g, "")}`} className="rounded-2xl border bg-card p-4 hover:border-accent">
+              <div className="text-sm font-medium">{c.name}</div>
+              <div className="mt-1 font-display text-xl text-accent">{c.num}</div>
+            </a>
+          ))}
+        </div>
+      </section>
     </PageShell>
   );
 }
