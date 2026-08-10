@@ -1,5 +1,7 @@
 import { FACILITIES, type Facility } from "@/data/mock";
 import { useMemo, useState } from "react";
+import { useT, type DictKey } from "@/i18n";
+import { facilityName } from "@/lib/facility";
 
 const typeColor: Record<Facility["type"], string> = {
   ghat: "oklch(0.55 0.08 220)",
@@ -11,12 +13,11 @@ const typeColor: Record<Facility["type"], string> = {
   temple: "oklch(0.35 0.08 30)",
   lostfound: "oklch(0.5 0.15 320)",
 };
-const typeLabel: Record<Facility["type"], string> = {
-  ghat: "Ghat", medical: "Medical", parking: "Parking", toilet: "Sanitation",
-  food: "Anna Kshetra", info: "Help Desk", temple: "Temple", lostfound: "Lost & Found",
-};
+const TYPES: Facility["type"][] = ["ghat", "medical", "parking", "toilet", "food", "info", "temple", "lostfound"];
 
-export function FacilityMap({ focus, onSelect }: { focus?: string; onSelect?: (id: string) => void }) {
+export function FacilityMap({ focus, onSelect, items }: { focus?: string; onSelect?: (id: string) => void; items?: Facility[] }) {
+  const { t, lang } = useT();
+  const points = items ?? FACILITIES;
   const [hover, setHover] = useState<string | null>(focus ?? null);
   const active = hover ?? focus ?? null;
   const activeFacility = useMemo(() => FACILITIES.find((f) => f.id === active), [active]);
@@ -38,7 +39,7 @@ export function FacilityMap({ focus, onSelect }: { focus?: string; onSelect?: (i
         <text x="80" y="4" fontSize="2.2" fill="oklch(0.45 0.05 270)" fontFamily="serif">NASHIK ROAD</text>
         <text x="42" y="72" fontSize="2.5" fill="oklch(0.98 0.01 90)" fontFamily="serif" fontStyle="italic">Godavari</text>
 
-        {FACILITIES.map((f) => {
+        {points.map((f) => {
           const isActive = active === f.id;
           return (
             <g key={f.id}
@@ -55,17 +56,17 @@ export function FacilityMap({ focus, onSelect }: { focus?: string; onSelect?: (i
       </svg>
       {activeFacility && (
         <div className="absolute bottom-3 left-3 right-3 sm:left-auto sm:right-3 sm:w-72 rounded-xl border bg-card/95 backdrop-blur p-3 shadow-lg">
-          <div className="text-xs uppercase tracking-wider text-muted-foreground">{typeLabel[activeFacility.type]}</div>
-          <div className="font-display text-lg">{activeFacility.name}</div>
+          <div className="text-xs uppercase tracking-wider text-muted-foreground">{t(`type_${activeFacility.type}` as DictKey)}</div>
+          <div className="font-display text-lg">{facilityName(activeFacility, lang)}</div>
           {activeFacility.meta && <div className="mt-1 text-sm text-muted-foreground">{activeFacility.meta}</div>}
         </div>
       )}
       {/* legend */}
       <div className="flex flex-wrap gap-2 border-t bg-card px-3 py-2 text-xs">
-        {(Object.keys(typeLabel) as Facility["type"][]).map((t) => (
-          <span key={t} className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full" style={{ background: typeColor[t] }} />
-            {typeLabel[t]}
+        {TYPES.map((ty) => (
+          <span key={ty} className="inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full" style={{ background: typeColor[ty] }} />
+            {t(`type_${ty}` as DictKey)}
           </span>
         ))}
       </div>
