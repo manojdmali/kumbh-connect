@@ -14,6 +14,7 @@ import {
   Search as SearchIcon,
   HelpCircle,
   Newspaper,
+  FileText,
   Building2,
   Smartphone,
   LifeBuoy,
@@ -78,6 +79,7 @@ export function Header() {
       title: "Info",
       items: [
         { to: "/media", label: t("nav_media"), icon: Newspaper },
+        { to: "/notices", label: t("nav_notices"), icon: FileText },
         { to: "/departments", label: t("nav_departments"), icon: Building2 },
         { to: "/faq", label: t("nav_faq"), icon: HelpCircle },
         { to: "/search", label: t("nav_search"), icon: SearchIcon },
