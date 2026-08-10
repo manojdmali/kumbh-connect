@@ -15,23 +15,25 @@ export type Facility = {
   type: "ghat" | "medical" | "parking" | "toilet" | "food" | "info" | "temple" | "lostfound";
   x: number; // 0-100 SVG coord
   y: number;
+  lat: number; // real-world latitude
+  lng: number; // real-world longitude
   meta?: string;
 };
 
 export const FACILITIES: Facility[] = [
-  { id: "ramkund", name: "Ramkund Ghat", nameMr: "रामकुंड घाट", type: "ghat", x: 42, y: 55, meta: "Main bathing ghat" },
-  { id: "trimbakghat", name: "Trimbak Ghat", nameMr: "त्र्यंबक घाट", type: "ghat", x: 20, y: 42 },
-  { id: "gangaghat", name: "Gangapur Ghat", nameMr: "गंगापूर घाट", type: "ghat", x: 68, y: 60 },
-  { id: "med1", name: "Central Medical Camp", nameMr: "मध्यवर्ती वैद्यकीय शिबिर", type: "medical", x: 46, y: 48, meta: "24×7, ambulance" },
-  { id: "med2", name: "Trimbakeshwar Clinic", nameMr: "त्र्यंबकेश्वर दवाखाना", type: "medical", x: 18, y: 38 },
-  { id: "park1", name: "Tapovan Parking", nameMr: "तपोवन पार्किंग", type: "parking", x: 55, y: 30, meta: "2,400 cars" },
-  { id: "park2", name: "Panchavati Parking", nameMr: "पंचवटी पार्किंग", type: "parking", x: 38, y: 62 },
-  { id: "food1", name: "Anna Kshetra", nameMr: "अन्नक्षेत्र", type: "food", x: 48, y: 58, meta: "Free meals 24×7" },
-  { id: "info1", name: "Help Desk – Main Gate", nameMr: "मदत केंद्र – मुख्य द्वार", type: "info", x: 50, y: 20 },
-  { id: "temple1", name: "Kalaram Temple", nameMr: "काळाराम मंदिर", type: "temple", x: 44, y: 50 },
-  { id: "temple2", name: "Trimbakeshwar Temple", nameMr: "त्र्यंबकेश्वर मंदिर", type: "temple", x: 16, y: 40 },
-  { id: "toilet1", name: "Sanitation Block A", nameMr: "स्वच्छता विभाग A", type: "toilet", x: 52, y: 65 },
-  { id: "lf1", name: "Lost & Found Booth", nameMr: "हरवले-सापडले केंद्र", type: "lostfound", x: 34, y: 45 },
+  { id: "ramkund", name: "Ramkund Ghat", nameMr: "रामकुंड घाट", type: "ghat", x: 42, y: 55, meta: "Main bathing ghat", lat: 20.0075, lng: 73.79 },
+  { id: "trimbakghat", name: "Trimbak Ghat", nameMr: "त्र्यंबक घाट", type: "ghat", x: 20, y: 42, lat: 19.9333, lng: 73.53 },
+  { id: "gangaghat", name: "Gangapur Ghat", nameMr: "गंगापूर घाट", type: "ghat", x: 68, y: 60, lat: 20.0192, lng: 73.748 },
+  { id: "med1", name: "Central Medical Camp", nameMr: "मध्यवर्ती वैद्यकीय शिबिर", type: "medical", x: 46, y: 48, meta: "24×7, ambulance", lat: 20.023, lng: 73.805 },
+  { id: "med2", name: "Trimbakeshwar Clinic", nameMr: "त्र्यंबकेश्वर दवाखाना", type: "medical", x: 18, y: 38, lat: 19.9345, lng: 73.532 },
+  { id: "park1", name: "Tapovan Parking", nameMr: "तपोवन पार्किंग", type: "parking", x: 55, y: 30, meta: "2,400 cars", lat: 20.0265, lng: 73.812 },
+  { id: "park2", name: "Panchavati Parking", nameMr: "पंचवटी पार्किंग", type: "parking", x: 38, y: 62, lat: 20.011, lng: 73.7935 },
+  { id: "food1", name: "Anna Kshetra", nameMr: "अन्नक्षेत्र", type: "food", x: 48, y: 58, meta: "Free meals 24×7", lat: 20.009, lng: 73.796 },
+  { id: "info1", name: "Help Desk – Main Gate", nameMr: "मदत केंद्र – मुख्य द्वार", type: "info", x: 50, y: 20, lat: 20.0055, lng: 73.7885 },
+  { id: "temple1", name: "Kalaram Temple", nameMr: "काळाराम मंदिर", type: "temple", x: 44, y: 50, lat: 20.0106, lng: 73.7913 },
+  { id: "temple2", name: "Trimbakeshwar Temple", nameMr: "त्र्यंबकेश्वर मंदिर", type: "temple", x: 16, y: 40, lat: 19.9328, lng: 73.5297 },
+  { id: "toilet1", name: "Sanitation Block A", nameMr: "स्वच्छता विभाग A", type: "toilet", x: 52, y: 65, lat: 20.007, lng: 73.7975 },
+  { id: "lf1", name: "Lost & Found Booth", nameMr: "हरवले-सापडले केंद्र", type: "lostfound", x: 34, y: 45, lat: 20.0083, lng: 73.789 },
 ];
 
 export const ALERTS = [
