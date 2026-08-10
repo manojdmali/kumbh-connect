@@ -41,24 +41,27 @@ const PILLARS = [
 export function PillarsSection() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-14 sm:py-20">
-      {/* image strip */}
-      <div className="-mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {STRIP.map((im) => (
-          <figure
-            key={im.alt}
-            className="group relative aspect-[3/4] w-40 shrink-0 snap-start overflow-hidden rounded-2xl ring-1 ring-border sm:w-52"
-          >
-            <img
-              src={im.src}
-              alt={im.alt}
-              loading="lazy"
-              width={900}
-              height={1200}
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-          </figure>
-        ))}
+      {/* auto-scrolling image strip with fade on both sides */}
+      <div className="marquee-mask group relative overflow-hidden">
+        <div className="marquee-track gap-3 pb-2 group-hover:[animation-play-state:paused]">
+          {[...STRIP, ...STRIP].map((im, i) => (
+            <figure
+              key={`${im.alt}-${i}`}
+              className="relative aspect-[3/4] w-32 shrink-0 overflow-hidden rounded-2xl ring-1 ring-border sm:w-44 lg:w-52"
+            >
+              <img
+                src={im.src}
+                alt={im.alt}
+                loading="lazy"
+                width={900}
+                height={1200}
+                className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </figure>
+          ))}
+        </div>
       </div>
+
 
       {/* copy + cards */}
       <div className="mt-12 grid items-center gap-10 lg:grid-cols-2">
