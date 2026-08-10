@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PageShell } from "@/components/site/PageShell";
 import { PillarsSection } from "@/components/site/PillarsSection";
+import { LiveDarshanSection } from "@/components/site/LiveDarshanSection";
+
 
 import { useT } from "@/i18n";
 import { SNAN_DATES, ALERTS, TICKER, PERSONAS, TILE_DEFS, MELA_PERIOD } from "@/data/mock";
