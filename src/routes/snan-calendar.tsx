@@ -90,16 +90,21 @@ function SnanCalendar() {
       </div>
 
       <Dialog open={!!open} onOpenChange={(v) => !v && setOpen(null)}>
-        <DialogContent className="max-h-[88svh] max-w-2xl overflow-y-auto">
+        <DialogContent className="max-h-[90svh] w-[calc(100vw-1.5rem)] max-w-2xl gap-0 overflow-y-auto rounded-2xl p-0 [&>button]:hidden">
           {open && detail && (
             <>
-              <DialogHeader>
-                <div className="text-xs uppercase tracking-widest text-accent">
+              <DialogHeader className="sticky top-0 z-10 border-b bg-background/95 px-4 pb-3 pt-4 backdrop-blur sm:px-6 sm:pb-4 sm:pt-5">
+                <DialogClose className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border bg-secondary/60 text-foreground transition-colors hover:bg-accent hover:text-accent-foreground sm:right-4 sm:top-4">
+                  <X className="h-4 w-4" />
+                  <span className="sr-only">{ui.close}</span>
+                </DialogClose>
+                <div className="pr-12 text-[11px] uppercase tracking-widest text-accent sm:text-xs">
                   {new Date(open.date).toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" })} · {ui.muhurat} {open.muhurat}
                 </div>
-                <DialogTitle className={`font-display text-2xl sm:text-3xl ${deva}`}>{detail.name}</DialogTitle>
-                <DialogDescription className={`text-base ${deva}`}>{detail.tagline}</DialogDescription>
+                <DialogTitle className={`pr-12 text-left font-display text-xl leading-snug sm:text-3xl ${deva}`}>{detail.name}</DialogTitle>
+                <DialogDescription className={`text-left text-sm sm:text-base ${deva}`}>{detail.tagline}</DialogDescription>
               </DialogHeader>
+
 
               <div className="space-y-5 text-sm">
                 <section>
