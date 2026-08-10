@@ -61,6 +61,24 @@ function Heritage() {
             </div>
           </section>
         ))}
+        <section className="py-24 bg-secondary/40">
+          <div className="mx-auto max-w-4xl px-4">
+            <div data-reveal>
+              <div className="text-xs uppercase tracking-[0.3em] text-accent">A timeline of the Simhastha</div>
+              <h2 className="mt-3 font-display text-4xl">Twelve years, again and again.</h2>
+            </div>
+            <ol className="mt-10 border-l border-border pl-6">
+              {TIMELINE.map((e) => (
+                <li key={e.year} data-reveal className="relative pb-10 last:pb-0">
+                  <span className="absolute -left-[31px] mt-1.5 h-3 w-3 rounded-full bg-accent ring-4 ring-background" />
+                  <div className="text-xs font-semibold uppercase tracking-widest text-accent">{e.year}</div>
+                  <h3 className="mt-1 font-display text-2xl">{e.title}</h3>
+                  <p className="mt-2 text-muted-foreground">{e.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
         <section className="relative py-32 text-center bg-indigo-night text-primary-foreground">
           <div className="mx-auto max-w-2xl px-4" data-reveal>
             <div className="brass-text font-display text-6xl">॥ शुभम् भवतु ॥</div>

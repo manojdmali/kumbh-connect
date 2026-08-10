@@ -16,9 +16,29 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
+function useCountdown(target: string) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return useMemo(() => {
+    const diff = Math.max(0, new Date(`${target}T04:00:00`).getTime() - now);
+    const s = Math.floor(diff / 1000);
+    return {
+      d: Math.floor(s / 86400),
+      h: Math.floor((s % 86400) / 3600),
+      m: Math.floor((s % 3600) / 60),
+      s: s % 60,
+    };
+  }, [now, target]);
+}
+
 function Home() {
   const { t } = useT();
   const next = SNAN_DATES[0];
+  const cd = useCountdown(next.date);
+  const [persona, setPersona] = useState(PERSONAS[0]);
   const heroRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [inView, setInView] = useState(false);
