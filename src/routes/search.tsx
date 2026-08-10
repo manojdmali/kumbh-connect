@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
+import { PageHead } from "@/components/site/PageHead";
 import { SNAN_DATES, FACILITIES, NEWS, FAQ, ALERTS } from "@/data/mock";
 import { useState, useMemo } from "react";
 import { Search as SearchIcon } from "lucide-react";
@@ -24,10 +25,7 @@ function SearchPage() {
   }, [q]);
   return (
     <PageShell>
-      <header className="mb-8">
-        <div className="text-xs uppercase tracking-widest text-accent">Global Search</div>
-        <h1 className="mt-2 font-display text-5xl">Find anything.</h1>
-      </header>
+      <PageHead id="search" />
       <div className="mx-auto max-w-2xl">
         <div className="flex items-center gap-3 rounded-2xl border bg-card px-4 py-3 shadow-sm">
           <SearchIcon className="h-5 w-5 text-muted-foreground" />

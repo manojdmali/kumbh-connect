@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
+import { PageHead } from "@/components/site/PageHead";
 import { SNAN_DATES } from "@/data/mock";
 import { useT } from "@/i18n";
 import { Sun, Users } from "lucide-react";
@@ -16,11 +17,7 @@ function SnanCalendar() {
   const { lang } = useT();
   return (
     <PageShell>
-      <header className="mb-10">
-        <div className="text-xs uppercase tracking-widest text-accent">Snan Calendar & Muhurat</div>
-        <h1 className="mt-2 font-display text-5xl">Auspicious bathing dates</h1>
-        <p className="mt-3 max-w-2xl text-muted-foreground">Three Shahi Snans anchor the 2027 Simhastha. Plan your visit around the muhurat window for the fullest blessing and lowest crowd.</p>
-      </header>
+      <PageHead id="snan" />
       <div className="grid gap-5 md:grid-cols-2">
         {SNAN_DATES.map((s, i) => {
           const d = new Date(s.date);

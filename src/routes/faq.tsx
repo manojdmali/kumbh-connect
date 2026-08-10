@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
+import { PageHead } from "@/components/site/PageHead";
 import { FAQ } from "@/data/mock";
 import { useState } from "react";
 import { ChevronDown, Star } from "lucide-react";
@@ -18,10 +19,7 @@ function FaqPage() {
   const [sent, setSent] = useState(false);
   return (
     <PageShell>
-      <header className="mb-10">
-        <div className="text-xs uppercase tracking-widest text-accent">FAQ + Feedback</div>
-        <h1 className="mt-2 font-display text-5xl">Ask. Share. Improve.</h1>
-      </header>
+      <PageHead id="faq" />
       <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
         <div className="divide-y rounded-2xl border bg-card">
           {FAQ.map((f, i) => (

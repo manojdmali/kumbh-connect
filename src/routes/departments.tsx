@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
+import { PageHead } from "@/components/site/PageHead";
 import { DEPARTMENTS } from "@/data/mock";
 import { Phone } from "lucide-react";
 
@@ -14,10 +15,7 @@ export const Route = createFileRoute("/departments")({
 function Depts() {
   return (
     <PageShell>
-      <header className="mb-10">
-        <div className="text-xs uppercase tracking-widest text-accent">Departments & Notices</div>
-        <h1 className="mt-2 font-display text-5xl">Every hand on deck.</h1>
-      </header>
+      <PageHead id="departments" />
       <div className="grid gap-4 md:grid-cols-2">
         {DEPARTMENTS.map((d) => (
           <article key={d.id} className="rounded-2xl border bg-card p-6">

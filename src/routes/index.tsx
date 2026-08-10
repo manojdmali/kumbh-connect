@@ -17,12 +17,15 @@ export const Route = createFileRoute("/")({
 });
 
 function useCountdown(target: string) {
-  const [now, setNow] = useState(() => Date.now());
+  // Start null so SSR and first client render match, then tick after mount.
+  const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
+    setNow(Date.now());
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, []);
   return useMemo(() => {
+    if (now === null) return { d: 0, h: 0, m: 0, s: 0 };
     const diff = Math.max(0, new Date(`${target}T04:00:00`).getTime() - now);
     const s = Math.floor(diff / 1000);
     return {

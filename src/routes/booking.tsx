@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
+import { PageHead } from "@/components/site/PageHead";
 import { ExternalLink, ShieldCheck, Ticket, BedDouble, Utensils, HandCoins } from "lucide-react";
 import { useState } from "react";
 
@@ -22,11 +23,7 @@ function Booking() {
   const [redirect, setRedirect] = useState<string | null>(null);
   return (
     <PageShell>
-      <header className="mb-10">
-        <div className="text-xs uppercase tracking-widest text-accent">Booking & Secure Redirect</div>
-        <h1 className="mt-2 font-display text-5xl">Only verified partners.</h1>
-        <p className="mt-3 max-w-2xl text-muted-foreground">All payments happen on official Government of Maharashtra portals. You will see a secure confirmation banner before leaving this site.</p>
-      </header>
+      <PageHead id="booking" />
       <div className="grid gap-4 md:grid-cols-2">
         {services.map((s) => (
           <article key={s.name} className="flex items-start gap-4 rounded-2xl border bg-card p-6">
