@@ -4,9 +4,10 @@ import { PageShell } from "@/components/site/PageShell";
 import { PageHead } from "@/components/site/PageHead";
 import { SNAN_DATES, type SnanDate } from "@/data/mock";
 import { useT } from "@/i18n";
-import { Sun, Users, Info, MapPin, Sparkles, PlayCircle, ListChecks, LifeBuoy } from "lucide-react";
+import { Sun, Users, Info, MapPin, Sparkles, PlayCircle, ListChecks, LifeBuoy, X } from "lucide-react";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -49,39 +50,40 @@ function SnanCalendar() {
   return (
     <PageShell>
       <PageHead id="snan" />
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
         {SNAN_DATES.map((s, i) => {
           const d = new Date(s.date);
           const isShahi = s.name.toLowerCase().includes("shahi");
           return (
-            <article key={s.date} className={`group relative overflow-hidden rounded-2xl border p-6 transition-shadow hover:shadow-elegant ${isShahi ? "bg-gradient-to-br from-accent/10 to-brass/10" : "bg-card"}`}>
-              <div className="flex items-start gap-5">
-                <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-2xl bg-indigo-night text-primary-foreground">
-                  <span className="text-[10px] uppercase tracking-widest text-brass">{d.toLocaleString("en", { month: "short" })}</span>
-                  <span className="font-display text-3xl leading-none">{d.getDate()}</span>
-                  <span className="text-[10px] text-primary-foreground/70">{d.getFullYear()}</span>
+            <article key={s.date} className={`group relative overflow-hidden rounded-2xl border p-4 transition-shadow hover:shadow-elegant sm:p-6 ${isShahi ? "bg-gradient-to-br from-accent/10 to-brass/10" : "bg-card"}`}>
+              <div className="flex items-start gap-3 sm:gap-5">
+                <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-indigo-night text-primary-foreground sm:h-20 sm:w-20">
+                  <span className="text-[9px] uppercase tracking-widest text-brass sm:text-[10px]">{d.toLocaleString("en", { month: "short" })}</span>
+                  <span className="font-display text-2xl leading-none sm:text-3xl">{d.getDate()}</span>
+                  <span className="text-[9px] text-primary-foreground/70 sm:text-[10px]">{d.getFullYear()}</span>
                 </div>
-                <div className="flex-1">
-                  <div className="text-xs uppercase tracking-widest text-muted-foreground">Snan #{i + 1}</div>
-                  <h3 className={`mt-1 font-display text-2xl ${deva}`}>{pickName(s, l)}</h3>
-                  <div className="mt-3 flex flex-wrap gap-4 text-sm">
-                    <span className="inline-flex items-center gap-1.5"><Sun className="h-4 w-4 text-accent" /> {ui.muhurat} <b className="font-semibold">{s.muhurat}</b></span>
-                    <span className="inline-flex items-center gap-1.5"><Users className="h-4 w-4 text-muted-foreground" /> {ui.crowd} <b className={`${deva} ${s.crowd === "Very High" ? "text-destructive" : ""}`}>{pickCrowd(s, l)}</b></span>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[10px] uppercase tracking-widest text-muted-foreground sm:text-xs">Snan #{i + 1}</div>
+                  <h3 className={`mt-1 font-display text-lg leading-snug sm:text-2xl ${isShahi ? "pr-16 sm:pr-20" : ""} ${deva}`}>{pickName(s, l)}</h3>
+                  <div className="mt-2.5 flex flex-col gap-1.5 text-[13px] sm:mt-3 sm:flex-row sm:flex-wrap sm:gap-4 sm:text-sm">
+                    <span className="inline-flex items-center gap-1.5"><Sun className="h-4 w-4 shrink-0 text-accent" /> {ui.muhurat} <b className="font-semibold">{s.muhurat}</b></span>
+                    <span className="inline-flex items-center gap-1.5"><Users className="h-4 w-4 shrink-0 text-muted-foreground" /> {ui.crowd} <b className={`${deva} ${s.crowd === "Very High" ? "text-destructive" : ""}`}>{pickCrowd(s, l)}</b></span>
                   </div>
-                  <p className={`mt-3 line-clamp-2 text-sm text-muted-foreground ${deva}`}>{s.detail[l].tagline}</p>
+                  <p className={`mt-2.5 line-clamp-2 text-[13px] text-muted-foreground sm:mt-3 sm:text-sm ${deva}`}>{s.detail[l].tagline}</p>
                   <button
                     onClick={() => setOpen(s)}
-                    className={`mt-4 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-accent-foreground ${deva}`}
+                    className={`mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-2.5 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-accent-foreground sm:mt-4 sm:w-auto ${deva}`}
                   >
                     <Info className="h-4 w-4" /> {ui.more}
                   </button>
                 </div>
               </div>
-              {isShahi && <span className="absolute right-4 top-4 rounded-full bg-accent px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-accent-foreground">Shahi</span>}
+              {isShahi && <span className="absolute right-3 top-3 rounded-full bg-accent px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-accent-foreground sm:right-4 sm:top-4">Shahi</span>}
             </article>
           );
         })}
       </div>
+
 
       <div className="mt-10 rounded-2xl border bg-card p-6">
         <h3 className="font-display text-xl">Muhurat guidance</h3>
@@ -89,18 +91,23 @@ function SnanCalendar() {
       </div>
 
       <Dialog open={!!open} onOpenChange={(v) => !v && setOpen(null)}>
-        <DialogContent className="max-h-[88svh] max-w-2xl overflow-y-auto">
+        <DialogContent className="max-h-[90svh] w-[calc(100vw-1.5rem)] max-w-2xl gap-0 overflow-y-auto rounded-2xl p-0 [&>button]:hidden">
           {open && detail && (
             <>
-              <DialogHeader>
-                <div className="text-xs uppercase tracking-widest text-accent">
+              <DialogHeader className="sticky top-0 z-10 border-b bg-background/95 px-4 pb-3 pt-4 backdrop-blur sm:px-6 sm:pb-4 sm:pt-5">
+                <DialogClose className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border bg-secondary/60 text-foreground transition-colors hover:bg-accent hover:text-accent-foreground sm:right-4 sm:top-4">
+                  <X className="h-4 w-4" />
+                  <span className="sr-only">{ui.close}</span>
+                </DialogClose>
+                <div className="pr-12 text-[11px] uppercase tracking-widest text-accent sm:text-xs">
                   {new Date(open.date).toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" })} · {ui.muhurat} {open.muhurat}
                 </div>
-                <DialogTitle className={`font-display text-2xl sm:text-3xl ${deva}`}>{detail.name}</DialogTitle>
-                <DialogDescription className={`text-base ${deva}`}>{detail.tagline}</DialogDescription>
+                <DialogTitle className={`pr-12 text-left font-display text-xl leading-snug sm:text-3xl ${deva}`}>{detail.name}</DialogTitle>
+                <DialogDescription className={`text-left text-sm sm:text-base ${deva}`}>{detail.tagline}</DialogDescription>
               </DialogHeader>
 
-              <div className="space-y-5 text-sm">
+
+              <div className="space-y-5 px-4 pb-6 pt-4 text-sm sm:px-6 sm:pb-7 sm:pt-5">
                 <section>
                   <h4 className={`flex items-center gap-2 font-semibold ${deva}`}><Sparkles className="h-4 w-4 text-accent" /> {ui.significance}</h4>
                   <p className={`mt-1.5 leading-relaxed text-muted-foreground ${deva}`}>{detail.significance}</p>
