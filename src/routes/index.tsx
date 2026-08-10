@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PageShell } from "@/components/site/PageShell";
+import { PillarsSection } from "@/components/site/PillarsSection";
+
 import { useT } from "@/i18n";
 import { SNAN_DATES, ALERTS, TICKER, PERSONAS, TILE_DEFS, MELA_PERIOD } from "@/data/mock";
 import hero from "@/assets/hero-kumbh.jpg";
@@ -136,6 +138,10 @@ function Home() {
         </div>
       </div>
       <style>{`@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}`}</style>
+
+      <PillarsSection />
+
+
 
       {/* PERSONA QUICK ACCESS */}
       <section className="mx-auto max-w-7xl px-4 pt-12">
