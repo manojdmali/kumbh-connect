@@ -1,11 +1,331 @@
 // Mock knowledge base for the Nashik Mahakumbh POC.
 
-export const SNAN_DATES = [
-  { date: "2027-08-02", name: "Pratham Shahi Snan", nameMr: "प्रथम शाही स्नान", muhurat: "04:12 – 06:48", crowd: "Very High" },
-  { date: "2027-08-26", name: "Second Shahi Snan", nameMr: "द्वितीय शाही स्नान", muhurat: "03:58 – 06:22", crowd: "Very High" },
-  { date: "2027-09-11", name: "Amavasya Snan", nameMr: "अमावस्या स्नान", muhurat: "04:20 – 07:04", crowd: "High" },
-  { date: "2027-09-25", name: "Trutiya Shahi Snan", nameMr: "तृतीय शाही स्नान", muhurat: "04:02 – 06:40", crowd: "Very High" },
-  { date: "2027-10-06", name: "Purnima Snan", nameMr: "पौर्णिमा स्नान", muhurat: "05:15 – 07:30", crowd: "Moderate" },
+export type SnanLangDetail = {
+  name: string;
+  tagline: string;
+  significance: string;
+  rituals: string[];
+  ghats: string;
+  advice: string;
+};
+
+export type SnanDate = {
+  date: string;
+  name: string;
+  nameMr: string;
+  nameHi: string;
+  muhurat: string;
+  crowd: string;
+  crowdMr: string;
+  crowdHi: string;
+  detail: { en: SnanLangDetail; mr: SnanLangDetail; hi: SnanLangDetail };
+  videos: { title: string; titleMr: string; titleHi: string; url: string }[];
+};
+
+export const SNAN_DATES: SnanDate[] = [
+  {
+    date: "2027-08-02",
+    name: "Pratham Shahi Snan",
+    nameMr: "प्रथम शाही स्नान",
+    nameHi: "प्रथम शाही स्नान",
+    muhurat: "04:12 – 06:48",
+    crowd: "Very High",
+    crowdMr: "अत्यधिक गर्दी",
+    crowdHi: "अत्यधिक भीड़",
+    detail: {
+      en: {
+        name: "Pratham (First) Shahi Snan",
+        tagline: "The royal opening bath that formally begins the Simhastha at Nashik–Trimbakeshwar.",
+        significance:
+          "Jupiter's entry into Simha rashi makes the Godavari waters ritually equal to the Ganga. The first Shahi Snan is led by the Akhadas in a ceremonial procession; a dip during this window is believed to release the pilgrim from the cycle of karmic debt accumulated over twelve years.",
+        rituals: [
+          "Akhada procession (Peshwai) from the camps to Ramkund, led by Naga sadhus",
+          "Sankalp and tarpan for ancestors on the ghat steps",
+          "Three dips facing east during Brahma-muhurat, followed by Surya Arghya",
+          "Dana (donation of grain, cloth, or sesame) at the Anna Kshetra",
+        ],
+        ghats: "Ramkund and Kushavarta Kund (Trimbakeshwar) — akhadas first, public bathing usually opens after 08:00.",
+        advice:
+          "Reach the holding area by 02:30. Private vehicles are restricted within 3 km of Ramkund; use Tapovan or Pathardi park-and-ride with shuttles S2/S3. Elderly pilgrims should prefer Gangapur Ghat.",
+      },
+      mr: {
+        name: "प्रथम शाही स्नान",
+        tagline: "नाशिक–त्र्यंबकेश्वर सिंहस्थाची औपचारिक सुरुवात करणारे राजसी स्नान.",
+        significance:
+          "गुरु सिंह राशीत प्रवेश करताच गोदावरीचे जल गंगेसमान पवित्र मानले जाते. पहिले शाही स्नान आखाड्यांच्या मिरवणुकीने होते; या मुहूर्तात केलेले स्नान बारा वर्षांतील कर्मबंधनातून मुक्ती देते अशी श्रद्धा आहे.",
+        rituals: [
+          "छावणीपासून रामकुंडापर्यंत नागा साधूंच्या नेतृत्वाखाली पेशवाई मिरवणूक",
+          "घाटावर संकल्प व पितरांसाठी तर्पण",
+          "ब्रह्ममुहूर्तावर पूर्वेकडे तोंड करून तीन डुबक्या व सूर्य अर्घ्य",
+          "अन्नक्षेत्रात धान्य, वस्त्र किंवा तिळाचे दान",
+        ],
+        ghats: "रामकुंड व कुशावर्त कुंड (त्र्यंबकेश्वर) — प्रथम आखाडे, सर्वसामान्य भाविकांसाठी साधारण ०८:०० नंतर.",
+        advice:
+          "पहाटे ०२:३० पर्यंत होल्डिंग एरियात पोहोचा. रामकुंडाच्या ३ कि.मी. परिसरात खाजगी वाहनांना बंदी; तपोवन किंवा पाथर्डी पार्क-अँड-राइड व S2/S3 शटल वापरा. ज्येष्ठांनी गंगापूर घाट निवडावा.",
+      },
+      hi: {
+        name: "प्रथम शाही स्नान",
+        tagline: "नासिक–त्र्यंबकेश्वर सिंहस्थ का औपचारिक शुभारंभ करने वाला राजसी स्नान.",
+        significance:
+          "बृहस्पति के सिंह राशि में प्रवेश से गोदावरी का जल गंगा के समान पवित्र माना जाता है। पहला शाही स्नान अखाड़ों की शोभायात्रा के साथ होता है; इस मुहूर्त में स्नान बारह वर्षों के कर्मबंधन से मुक्ति देता है, ऐसी मान्यता है।",
+        rituals: [
+          "नागा साधुओं के नेतृत्व में छावनी से रामकुंड तक पेशवाई शोभायात्रा",
+          "घाट पर संकल्प एवं पितरों हेतु तर्पण",
+          "ब्रह्म मुहूर्त में पूर्वाभिमुख तीन डुबकियाँ और सूर्य अर्घ्य",
+          "अन्नक्षेत्र में अन्न, वस्त्र या तिल का दान",
+        ],
+        ghats: "रामकुंड एवं कुशावर्त कुंड (त्र्यंबकेश्वर) — पहले अखाड़े, आम श्रद्धालुओं के लिए प्रायः ०८:०० के बाद।",
+        advice:
+          "०२:३० तक होल्डिंग क्षेत्र पहुँचें। रामकुंड के ३ कि.मी. दायरे में निजी वाहन प्रतिबंधित; तपोवन या पाथर्डी पार्क-एंड-राइड और S2/S3 शटल का उपयोग करें। वृद्धजन गंगापुर घाट चुनें।",
+      },
+    },
+    videos: [
+      { title: "Shahi Snan procession explained", titleMr: "शाही स्नान मिरवणूक — माहिती", titleHi: "शाही स्नान शोभायात्रा — जानकारी", url: "https://www.youtube.com/results?search_query=nashik+kumbh+shahi+snan+procession" },
+      { title: "Ramkund darshan walkthrough", titleMr: "रामकुंड दर्शन फेरफटका", titleHi: "रामकुंड दर्शन वॉकथ्रू", url: "https://www.youtube.com/results?search_query=ramkund+nashik+darshan" },
+    ],
+  },
+  {
+    date: "2027-08-26",
+    name: "Second Shahi Snan",
+    nameMr: "द्वितीय शाही स्नान",
+    nameHi: "द्वितीय शाही स्नान",
+    muhurat: "03:58 – 06:22",
+    crowd: "Very High",
+    crowdMr: "अत्यधिक गर्दी",
+    crowdHi: "अत्यधिक भीड़",
+    detail: {
+      en: {
+        name: "Dwitiya (Second) Shahi Snan",
+        tagline: "The most attended royal bath, with all thirteen akhadas processing in sequence.",
+        significance:
+          "Held on the planetary alignment considered the peak of the Simhastha, the second Shahi Snan draws the largest single-day gathering. Scriptures describe this dip as granting the merit of a thousand Ashwamedha yajnas.",
+        rituals: [
+          "Sequenced entry of all thirteen akhadas by traditional precedence",
+          "Ganga-puja and deep-daan on the Godavari at first light",
+          "Rudrabhishek at Trimbakeshwar Jyotirlinga after the bath",
+          "Annadaan and cow-feeding at Panchavati",
+        ],
+        ghats: "Ramkund, Gangapur Ghat and Kushavarta Kund; one-way corridors are enforced all day.",
+        advice:
+          "Expect 3–4 hour queues. Carry ORS, cotton clothing and a printed contact card. Families should use the Gangapur Ghat window between 11:00 and 15:00.",
+      },
+      mr: {
+        name: "द्वितीय शाही स्नान",
+        tagline: "सर्वाधिक गर्दीचे शाही स्नान — तेराही आखाडे क्रमाने स्नान करतात.",
+        significance:
+          "सिंहस्थातील सर्वोच्च ग्रहयोगावर होणारे हे स्नान एका दिवसात सर्वाधिक भाविक आकर्षित करते. या स्नानाने सहस्र अश्वमेध यज्ञांचे पुण्य मिळते असे शास्त्र सांगते.",
+        rituals: [
+          "परंपरागत क्रमानुसार तेराही आखाड्यांचे स्नान",
+          "पहाटेच्या प्रकाशात गोदावरीवर गंगापूजन व दीपदान",
+          "स्नानानंतर त्र्यंबकेश्वर ज्योतिर्लिंगावर रुद्राभिषेक",
+          "पंचवटीत अन्नदान व गोसेवा",
+        ],
+        ghats: "रामकुंड, गंगापूर घाट व कुशावर्त कुंड; दिवसभर एकेरी मार्ग लागू.",
+        advice:
+          "३–४ तास रांगेची शक्यता. ORS, सुती कपडे व संपर्क कार्ड सोबत ठेवा. कुटुंबांनी ११:०० ते १५:०० दरम्यान गंगापूर घाट निवडावा.",
+      },
+      hi: {
+        name: "द्वितीय शाही स्नान",
+        tagline: "सर्वाधिक भीड़ वाला शाही स्नान — तेरहों अखाड़े क्रमवार स्नान करते हैं।",
+        significance:
+          "सिंहस्थ के सर्वोच्च ग्रहयोग पर होने वाला यह स्नान एक दिन में सबसे अधिक श्रद्धालु खींचता है। शास्त्रों में इस डुबकी को सहस्र अश्वमेध यज्ञ के पुण्य के समान बताया गया है।",
+        rituals: [
+          "परंपरागत क्रम से तेरहों अखाड़ों का स्नान",
+          "प्रातः गोदावरी पर गंगा-पूजन एवं दीपदान",
+          "स्नान के बाद त्र्यंबकेश्वर ज्योतिर्लिंग पर रुद्राभिषेक",
+          "पंचवटी में अन्नदान एवं गोसेवा",
+        ],
+        ghats: "रामकुंड, गंगापुर घाट एवं कुशावर्त कुंड; दिनभर एकतरफा मार्ग लागू।",
+        advice:
+          "३–४ घंटे की कतार संभव। ORS, सूती वस्त्र और संपर्क कार्ड साथ रखें। परिवार ११:०० से १५:०० के बीच गंगापुर घाट चुनें।",
+      },
+    },
+    videos: [
+      { title: "All 13 akhadas: who bathes first?", titleMr: "तेरा आखाडे — स्नानाचा क्रम", titleHi: "तेरह अखाड़े — स्नान क्रम", url: "https://www.youtube.com/results?search_query=13+akhadas+kumbh+shahi+snan+order" },
+      { title: "Godavari aarti at Ramkund", titleMr: "रामकुंड गोदावरी आरती", titleHi: "रामकुंड गोदावरी आरती", url: "https://www.youtube.com/results?search_query=godavari+aarti+ramkund+nashik" },
+    ],
+  },
+  {
+    date: "2027-09-11",
+    name: "Amavasya Snan",
+    nameMr: "अमावस्या स्नान",
+    nameHi: "अमावस्या स्नान",
+    muhurat: "04:20 – 07:04",
+    crowd: "High",
+    crowdMr: "जास्त गर्दी",
+    crowdHi: "अधिक भीड़",
+    detail: {
+      en: {
+        name: "Amavasya Snan",
+        tagline: "The new-moon bath dedicated to ancestors and pitru-shanti.",
+        significance:
+          "Amavasya during Simhastha is the most powerful day for shraddha and tarpan. A dip at Ramkund on this day is believed to bring peace to twenty-one generations of ancestors — Nashik's Ramkund is one of India's principal asthi-visarjan sites.",
+        rituals: [
+          "Pind-daan and tarpan with a purohit at Ramkund's Asthi Vilay Tirth",
+          "Til-tarpan with black sesame and darbha grass",
+          "Lighting a ghee lamp on the river at dusk",
+          "Feeding crows, cows and mendicants after the ritual",
+        ],
+        ghats: "Ramkund (Asthi Vilay Tirth) and Kapaleshwar side steps; priests are stationed from 03:30.",
+        advice:
+          "Book a purohit slot the previous evening. Crowd is heavy but manageable; wheelchair ramps and priority queues operate at Ramkund gate 2.",
+      },
+      mr: {
+        name: "अमावस्या स्नान",
+        tagline: "पितरांना समर्पित अमावस्येचे स्नान — पितृशांतीसाठी.",
+        significance:
+          "सिंहस्थातील अमावस्या श्राद्ध व तर्पणासाठी सर्वाधिक फलदायी मानली जाते. या दिवशी रामकुंडात स्नान केल्याने एकवीस पिढ्यांना शांती मिळते; रामकुंड हे भारतातील प्रमुख अस्थिविसर्जन तीर्थ आहे.",
+        rituals: [
+          "रामकुंडाच्या अस्थिविलय तीर्थावर पुरोहितांसह पिंडदान व तर्पण",
+          "काळे तीळ व दर्भासह तिल-तर्पण",
+          "संध्याकाळी नदीवर तुपाचा दिवा लावणे",
+          "विधीनंतर काकबली, गोग्रास व दानधर्म",
+        ],
+        ghats: "रामकुंड (अस्थिविलय तीर्थ) व कपालेश्वर बाजूच्या पायऱ्या; पुरोहित ०३:३० पासून उपलब्ध.",
+        advice:
+          "आदल्या संध्याकाळी पुरोहिताची वेळ नोंदवा. गर्दी जास्त पण नियंत्रित; रामकुंड गेट २ वर व्हीलचेअर रॅम्प व प्राधान्य रांग.",
+      },
+      hi: {
+        name: "अमावस्या स्नान",
+        tagline: "पितरों को समर्पित अमावस्या स्नान — पितृशांति हेतु।",
+        significance:
+          "सिंहस्थ की अमावस्या श्राद्ध और तर्पण के लिए सर्वाधिक फलदायी मानी जाती है। इस दिन रामकुंड में स्नान से इक्कीस पीढ़ियों को शांति मिलती है; रामकुंड भारत का प्रमुख अस्थि-विसर्जन तीर्थ है।",
+        rituals: [
+          "रामकुंड के अस्थि विलय तीर्थ पर पुरोहित सहित पिंडदान एवं तर्पण",
+          "काले तिल व दर्भ से तिल-तर्पण",
+          "संध्या को नदी पर घी का दीप",
+          "विधि के बाद काकबलि, गोग्रास एवं दान",
+        ],
+        ghats: "रामकुंड (अस्थि विलय तीर्थ) एवं कपालेश्वर की सीढ़ियाँ; पुरोहित ०३:३० से उपलब्ध।",
+        advice:
+          "पिछली शाम पुरोहित का समय बुक करें। भीड़ अधिक पर नियंत्रित; रामकुंड गेट २ पर व्हीलचेयर रैंप एवं प्राथमिकता कतार।",
+      },
+    },
+    videos: [
+      { title: "Pind-daan at Ramkund explained", titleMr: "रामकुंड पिंडदान विधी", titleHi: "रामकुंड पिंडदान विधि", url: "https://www.youtube.com/results?search_query=ramkund+nashik+pind+daan+vidhi" },
+    ],
+  },
+  {
+    date: "2027-09-25",
+    name: "Trutiya Shahi Snan",
+    nameMr: "तृतीय शाही स्नान",
+    nameHi: "तृतीय शाही स्नान",
+    muhurat: "04:02 – 06:40",
+    crowd: "Very High",
+    crowdMr: "अत्यधिक गर्दी",
+    crowdHi: "अत्यधिक भीड़",
+    detail: {
+      en: {
+        name: "Trutiya (Third) Shahi Snan",
+        tagline: "The closing royal bath — the akhadas' farewell dip before camps are dismantled.",
+        significance:
+          "The third Shahi Snan seals the Simhastha vows. Sadhus who took the twelve-year sankalp complete it here, and the akhada dhwaja (flag) is lowered at Trimbakeshwar afterwards.",
+        rituals: [
+          "Final Peshwai with chariots, elephants and akhada standards",
+          "Dhwaja-avarohan (flag lowering) at the akhada camps",
+          "Purnahuti havan on the Godavari bank",
+          "Blessing distribution (bhabhut and prasad) to pilgrims",
+        ],
+        ghats: "Kushavarta Kund at Trimbakeshwar takes precedence; Ramkund follows in the afternoon.",
+        advice:
+          "Trimbakeshwar road capacity is limited — take the Trimbak shuttle from Nashik CBS. Camp dismantling begins the next day, so plan heritage visits before noon.",
+      },
+      mr: {
+        name: "तृतीय शाही स्नान",
+        tagline: "समारोपाचे शाही स्नान — छावण्या उठण्यापूर्वीचे आखाड्यांचे निरोप स्नान.",
+        significance:
+          "तिसरे शाही स्नान सिंहस्थ संकल्पाची सांगता करते. बारा वर्षांचा संकल्प घेतलेले साधू येथे तो पूर्ण करतात आणि नंतर त्र्यंबकेश्वरी आखाडा ध्वज उतरवला जातो.",
+        rituals: [
+          "रथ, हत्ती व आखाडा निशाणांसह अंतिम पेशवाई",
+          "छावण्यांमध्ये ध्वजावरोहण",
+          "गोदाकाठी पूर्णाहुती हवन",
+          "भाविकांना भभूत व प्रसाद वाटप",
+        ],
+        ghats: "प्रथम त्र्यंबकेश्वरचे कुशावर्त कुंड; रामकुंड दुपारनंतर.",
+        advice:
+          "त्र्यंबकेश्वर मार्गाची क्षमता मर्यादित — नाशिक सीबीएसवरून त्र्यंबक शटल घ्या. दुसऱ्या दिवशी छावण्या उठतात, त्यामुळे वारसा स्थळे दुपारपूर्वी पाहा.",
+      },
+      hi: {
+        name: "तृतीय शाही स्नान",
+        tagline: "समापन शाही स्नान — छावनियाँ हटने से पूर्व अखाड़ों का विदाई स्नान।",
+        significance:
+          "तीसरा शाही स्नान सिंहस्थ संकल्प की पूर्णाहुति है। बारह वर्ष का संकल्प लेने वाले साधु इसे यहीं पूर्ण करते हैं और बाद में त्र्यंबकेश्वर में अखाड़ा ध्वज उतारा जाता है।",
+        rituals: [
+          "रथ, हाथी एवं अखाड़ा निशानों सहित अंतिम पेशवाई",
+          "छावनियों में ध्वजावरोहण",
+          "गोदावरी तट पर पूर्णाहुति हवन",
+          "श्रद्धालुओं को भभूत एवं प्रसाद वितरण",
+        ],
+        ghats: "पहले त्र्यंबकेश्वर का कुशावर्त कुंड; रामकुंड दोपहर बाद।",
+        advice:
+          "त्र्यंबकेश्वर मार्ग की क्षमता सीमित — नासिक सीबीएस से त्र्यंबक शटल लें। अगले दिन छावनियाँ हटती हैं, अतः विरासत स्थल दोपहर से पहले देखें।",
+      },
+    },
+    videos: [
+      { title: "Kushavarta Kund, Trimbakeshwar", titleMr: "कुशावर्त कुंड, त्र्यंबकेश्वर", titleHi: "कुशावर्त कुंड, त्र्यंबकेश्वर", url: "https://www.youtube.com/results?search_query=kushavarta+kund+trimbakeshwar" },
+      { title: "Akhada flag lowering ceremony", titleMr: "आखाडा ध्वजावरोहण सोहळा", titleHi: "अखाड़ा ध्वजावरोहण समारोह", url: "https://www.youtube.com/results?search_query=akhada+dhwaja+ceremony+kumbh" },
+    ],
+  },
+  {
+    date: "2027-10-06",
+    name: "Purnima Snan",
+    nameMr: "पौर्णिमा स्नान",
+    nameHi: "पूर्णिमा स्नान",
+    muhurat: "05:15 – 07:30",
+    crowd: "Moderate",
+    crowdMr: "मध्यम गर्दी",
+    crowdHi: "मध्यम भीड़",
+    detail: {
+      en: {
+        name: "Purnima Snan",
+        tagline: "The calm full-moon bath — the gentlest window for families and elders.",
+        significance:
+          "The full moon closes the bathing calendar with Satyanarayan puja and lamp offerings. With the akhadas gone, the ghats are open all day and the merit of the dip is said to be shared with everyone you bring along.",
+        rituals: [
+          "Satyanarayan katha and puja after the bath",
+          "Deep-daan: floating lamps on the Godavari at moonrise",
+          "Kalaram Temple darshan and Panchavati parikrama",
+          "Kheer prasad distribution at the Anna Kshetra",
+        ],
+        ghats: "All ghats open; Ramkund, Gangapur Ghat and Tapovan ghat see easy access.",
+        advice:
+          "Best day for senior citizens, children and wheelchair users. Shuttles run at normal frequency and no vehicle restrictions apply after 10:00.",
+      },
+      mr: {
+        name: "पौर्णिमा स्नान",
+        tagline: "शांत पौर्णिमेचे स्नान — कुटुंब व ज्येष्ठांसाठी सर्वात सोयीचा दिवस.",
+        significance:
+          "पौर्णिमा सत्यनारायण पूजा व दीपदानाने स्नान दिनदर्शिकेची सांगता करते. आखाडे परतल्याने घाट दिवसभर खुले असतात आणि सोबत आणलेल्या प्रत्येकाला या स्नानाचे पुण्य मिळते असे मानले जाते.",
+        rituals: [
+          "स्नानानंतर सत्यनारायण कथा व पूजा",
+          "चंद्रोदयी गोदावरीवर दीपदान",
+          "काळाराम मंदिर दर्शन व पंचवटी परिक्रमा",
+          "अन्नक्षेत्रात खीर प्रसाद वाटप",
+        ],
+        ghats: "सर्व घाट खुले; रामकुंड, गंगापूर घाट व तपोवन घाटावर सुलभ प्रवेश.",
+        advice:
+          "ज्येष्ठ नागरिक, लहान मुले व व्हीलचेअर वापरकर्त्यांसाठी सर्वोत्तम दिवस. शटल नेहमीप्रमाणे; १०:०० नंतर वाहन निर्बंध नाहीत.",
+      },
+      hi: {
+        name: "पूर्णिमा स्नान",
+        tagline: "शांत पूर्णिमा स्नान — परिवार और वृद्धजनों के लिए सबसे सुगम दिन।",
+        significance:
+          "पूर्णिमा सत्यनारायण पूजा एवं दीपदान के साथ स्नान कैलेंडर का समापन करती है। अखाड़ों के लौट जाने से घाट दिनभर खुले रहते हैं और साथ लाए हर व्यक्ति को स्नान का पुण्य मिलता है, ऐसी मान्यता है।",
+        rituals: [
+          "स्नान के बाद सत्यनारायण कथा एवं पूजा",
+          "चंद्रोदय पर गोदावरी में दीपदान",
+          "कालाराम मंदिर दर्शन एवं पंचवटी परिक्रमा",
+          "अन्नक्षेत्र में खीर प्रसाद वितरण",
+        ],
+        ghats: "सभी घाट खुले; रामकुंड, गंगापुर घाट एवं तपोवन घाट पर सुगम प्रवेश.",
+        advice:
+          "वरिष्ठ नागरिकों, बच्चों और व्हीलचेयर उपयोगकर्ताओं के लिए सर्वोत्तम दिन। शटल सामान्य आवृत्ति पर; १०:०० के बाद वाहन प्रतिबंध नहीं।",
+      },
+    },
+    videos: [
+      { title: "Panchavati parikrama guide", titleMr: "पंचवटी परिक्रमा मार्गदर्शन", titleHi: "पंचवटी परिक्रमा गाइड", url: "https://www.youtube.com/results?search_query=panchavati+parikrama+nashik" },
+    ],
+  },
 ];
 
 export type Facility = {
