@@ -117,7 +117,7 @@ export function Header() {
                 className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 transition-colors ${
                   active
                     ? "bg-secondary text-foreground"
-                    : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                    : "text-white hover:bg-white/10"
                 }`}
               >
                 <Icon className="h-4 w-4" />
