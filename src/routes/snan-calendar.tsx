@@ -4,9 +4,10 @@ import { PageShell } from "@/components/site/PageShell";
 import { PageHead } from "@/components/site/PageHead";
 import { SNAN_DATES, type SnanDate } from "@/data/mock";
 import { useT } from "@/i18n";
-import { Sun, Users, Info, MapPin, Sparkles, PlayCircle, ListChecks, LifeBuoy } from "lucide-react";
+import { Sun, Users, Info, MapPin, Sparkles, PlayCircle, ListChecks, LifeBuoy, X } from "lucide-react";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
