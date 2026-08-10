@@ -137,6 +137,10 @@ function Home() {
       </div>
       <style>{`@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}`}</style>
 
+      <PillarsSection />
+
+
+
       {/* PERSONA QUICK ACCESS */}
       <section className="mx-auto max-w-7xl px-4 pt-12">
         <div className="flex flex-wrap items-center gap-2">
