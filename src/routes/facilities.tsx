@@ -122,6 +122,32 @@ function Facilities() {
           </ul>
         </div>
       </div>
+
+      <section className="mt-10">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-accent">
+              <Satellite className="h-3.5 w-3.5" /> Live OpenStreetMap
+            </div>
+            <h2 className="mt-1 font-display text-2xl sm:text-3xl">Test the real location on the live map</h2>
+            <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+              Real coordinates for every ghat, medical camp, parking lot, Anna Kshetra, help desk and sanitation block —
+              switch between street, satellite and terrain imagery, zoom in, and turn on live tracking to follow your own
+              position on the ground.
+            </p>
+          </div>
+        </div>
+        <ClientOnly
+          fallback={<div className="h-[380px] w-full animate-pulse rounded-2xl border bg-secondary sm:h-[520px]" />}
+        >
+          <Suspense
+            fallback={<div className="h-[380px] w-full animate-pulse rounded-2xl border bg-secondary sm:h-[520px]" />}
+          >
+            <LeafletMap focus={selected} onSelect={select} items={list} />
+          </Suspense>
+        </ClientOnly>
+      </section>
     </PageShell>
+
   );
 }
