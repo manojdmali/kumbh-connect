@@ -117,8 +117,9 @@ function Home() {
 
       {/* LIVE TICKER */}
       <div className="border-y bg-card">
-        <div className="mx-auto flex max-w-7xl items-center gap-3 overflow-hidden px-4 py-2.5">
+        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5">
           <span className="shrink-0 rounded-full bg-destructive px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-destructive-foreground">Live</span>
+          <div className="relative flex-1 overflow-hidden">
           <div className="flex gap-8 whitespace-nowrap text-xs sm:text-sm animate-[ticker_38s_linear_infinite]">
             {[...TICKER, ...TICKER].map((k, i) => (
               <span key={i} className="flex items-center gap-1.5">
