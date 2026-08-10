@@ -4,9 +4,12 @@ import { FacilityMap } from "@/components/site/FacilityMap";
 import { FACILITIES, type Facility } from "@/data/mock";
 import { facilityName } from "@/lib/facility";
 import { useT, type DictKey } from "@/i18n";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Search, X, Navigation, Sparkles } from "lucide-react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
+import { ClientOnly } from "@tanstack/react-router";
+import { Search, X, Navigation, Sparkles, Satellite } from "lucide-react";
 import { z } from "zod";
+
+const LeafletMap = lazy(() => import("@/components/site/LeafletMap"));
 
 export const Route = createFileRoute("/facilities")({
   head: () => ({ meta: [
