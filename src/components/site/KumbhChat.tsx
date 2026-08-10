@@ -4,6 +4,7 @@ import { Mic, Send, Square, Volume2, VolumeX, Loader2, MapPin, Trash2 } from "lu
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useT } from "@/i18n";
+import { claimAsk, type AskDetail } from "@/lib/kumbhdoot-share";
 import kumbhMark from "@/assets/kumbhdoot-bot.png";
 
 
