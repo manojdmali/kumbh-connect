@@ -68,7 +68,7 @@ function Home() {
       {/* HERO */}
       <section
         ref={heroRef}
-        className="relative overflow-hidden aspect-[4/5] max-h-[78svh] min-h-[420px] sm:aspect-[16/10] sm:max-h-[70svh] lg:aspect-[21/9] lg:max-h-[76svh]"
+        className="relative overflow-hidden mt-3 sm:mt-4 mx-3 sm:mx-4 rounded-2xl sm:rounded-3xl aspect-[4/5] max-h-[78svh] min-h-[420px] sm:aspect-[16/10] sm:max-h-[70svh] lg:aspect-[21/9] lg:max-h-[76svh] ring-1 ring-white/10 shadow-elegant"
       >
         <video
           ref={videoRef}
