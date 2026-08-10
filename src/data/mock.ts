@@ -73,6 +73,10 @@ export const FAQ = [
   { q: "How do I find a lost family member?", a: "Visit the nearest Help Desk or use the Lost & Found section on this portal. KumbhDoot can guide you to the closest booth." },
   { q: "Is KumbhDoot free to use?", a: "Yes, KumbhDoot is a free multilingual AI assistant available in Marathi, Hindi and English by voice or text." },
   { q: "Are the ghats accessible for elderly and disabled visitors?", a: "Yes — ramp access, wheelchairs, and priority queues are available at Ramkund and Gangapur Ghat." },
+  { q: "What is the full Kumbh period for 2027?", a: "The Simhastha runs 31 Oct 2026 – 24 Jul 2028, with the major bathing period between 15 June and 30 September 2027." },
+  { q: "Which languages does the portal support?", a: "Marathi, Hindi and English at minimum. KumbhDoot understands 20+ Indian languages and 6 UN languages by voice or text." },
+  { q: "How do I register as a vendor or volunteer?", a: "Vendor licensing and volunteer shift registration open through the Notices section — every application receives a tracked reference number." },
+  { q: "Are Park-&-Ride shuttles free?", a: "Yes. All P1–P5 Park-&-Ride shuttles are free, wheelchair accessible and run every 7–15 minutes on peak days." },
 ];
 
 // Compact JSON for the KumbhDoot system prompt
