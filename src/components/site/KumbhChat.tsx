@@ -52,6 +52,7 @@ export function KumbhChat({ compact = false }: { compact?: boolean }) {
     window.addEventListener("kumbhdoot:ask", onAsk as EventListener);
     return () => window.removeEventListener("kumbhdoot:ask", onAsk as EventListener);
   }, []);
+  sendRef.current = (text: string) => send(text);
 
   useEffect(() => {
     setMessages(loadMessages());
