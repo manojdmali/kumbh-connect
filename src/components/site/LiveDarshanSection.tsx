@@ -117,7 +117,7 @@ export function LiveDarshanSection() {
                 loop
                 playsInline
                 muted={muted}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-center"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/40" />
 
@@ -189,7 +189,7 @@ export function LiveDarshanSection() {
                       src={f.poster}
                       alt={f.title}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     />
                     {f.live && (
                       <span className="absolute left-1 top-1 rounded bg-destructive px-1 text-[9px] font-bold uppercase text-primary-foreground">

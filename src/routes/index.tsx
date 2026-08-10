@@ -72,7 +72,7 @@ function Home() {
       {/* HERO */}
       <section
         ref={heroRef}
-        className="relative overflow-hidden mt-3 sm:mt-4 mx-3 sm:mx-4 rounded-2xl sm:rounded-3xl aspect-[4/5] max-h-[78svh] min-h-[420px] sm:aspect-[16/10] sm:max-h-[70svh] lg:aspect-[21/9] lg:max-h-[76svh] ring-1 ring-white/10 shadow-elegant"
+        className="relative mx-auto mt-3 aspect-[4/5] min-h-[420px] max-h-[78svh] w-[calc(100%-1.5rem)] max-w-[1600px] overflow-hidden rounded-2xl ring-1 ring-white/10 shadow-elegant sm:mt-4 sm:aspect-[16/10] sm:max-h-[70svh] sm:w-[calc(100%-2rem)] sm:rounded-3xl lg:aspect-[21/9] lg:max-h-[76svh]"
       >
         <video
           ref={videoRef}
@@ -84,7 +84,8 @@ function Home() {
           preload="none"
           autoPlay
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="absolute left-1/2 top-1/2 block h-full w-full max-w-none -translate-x-1/2 -translate-y-1/2 object-cover object-center"
+          style={{ objectPosition: "50% 50%" }}
           onLoadedData={() => videoRef.current?.play().catch(() => {})}
           onCanPlay={() => videoRef.current?.play().catch(() => {})}
         />
@@ -123,8 +124,8 @@ function Home() {
       </section>
 
       {/* LIVE TICKER */}
-      <div className="border-y bg-card">
-        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5">
+      <div className="mt-2 border-y bg-card">
+        <div className="mx-auto flex w-full max-w-[1600px] items-center gap-3 px-4 py-2.5">
           <span className="shrink-0 rounded-full bg-destructive px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-destructive-foreground">Live</span>
           <div className="relative flex-1 overflow-hidden">
           <div className="flex gap-8 whitespace-nowrap text-xs sm:text-sm animate-[ticker_38s_linear_infinite]">
