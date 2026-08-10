@@ -107,7 +107,7 @@ function SnanCalendar() {
               </DialogHeader>
 
 
-              <div className="space-y-5 text-sm">
+              <div className="space-y-5 px-4 pb-6 pt-4 text-sm sm:px-6 sm:pb-7 sm:pt-5">
                 <section>
                   <h4 className={`flex items-center gap-2 font-semibold ${deva}`}><Sparkles className="h-4 w-4 text-accent" /> {ui.significance}</h4>
                   <p className={`mt-1.5 leading-relaxed text-muted-foreground ${deva}`}>{detail.significance}</p>
