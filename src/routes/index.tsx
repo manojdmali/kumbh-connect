@@ -84,7 +84,7 @@ function Home() {
           preload="none"
           autoPlay
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 mx-auto h-full w-full max-w-[1280px] left-1/2 -translate-x-1/2 object-contain"
           onLoadedData={() => videoRef.current?.play().catch(() => {})}
           onCanPlay={() => videoRef.current?.play().catch(() => {})}
         />
