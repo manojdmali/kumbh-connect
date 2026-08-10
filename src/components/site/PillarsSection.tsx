@@ -55,7 +55,7 @@ export function PillarsSection() {
                 loading="lazy"
                 width={900}
                 height={1200}
-                className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-105"
               />
             </figure>
           ))}
@@ -105,7 +105,7 @@ export function PillarsSection() {
                 loading="lazy"
                 width={900}
                 height={1200}
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4">
