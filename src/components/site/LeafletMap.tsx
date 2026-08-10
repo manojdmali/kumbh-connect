@@ -4,7 +4,12 @@ import "leaflet/dist/leaflet.css";
 import { FACILITIES, type Facility } from "@/data/mock";
 import { facilityName } from "@/lib/facility";
 import { useT, type DictKey } from "@/i18n";
-import { Layers, Crosshair, LocateFixed, Loader2 } from "lucide-react";
+import { Layers, Crosshair, LocateFixed, Loader2, Share2, CircleStop } from "lucide-react";
+import { askKumbhDoot, distanceMeters, formatDistance, walkEta } from "@/lib/kumbhdoot-share";
+
+// Default map home: Ramkund, Panchavati, Nashik
+const RAMKUND: [number, number] = [20.0075, 73.79];
+const RAMKUND_ZOOM = 15;
 
 const typeColor: Record<Facility["type"], string> = {
   ghat: "#2f7fa8",
@@ -91,14 +96,16 @@ export default function LeafletMap({
   const [tracking, setTracking] = useState(false);
   const [locating, setLocating] = useState(false);
   const [locError, setLocError] = useState<string | null>(null);
+  const [sharing, setSharing] = useState(false);
+  const [sharedAt, setSharedAt] = useState<string | null>(null);
+  const lastSharedRef = useRef<{ lat: number; lng: number } | null>(null);
+  const focusRef = useRef<string | undefined>(focus);
+  focusRef.current = focus;
 
   // init map
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
-    const map = L.map(containerRef.current, { zoomControl: true, scrollWheelZoom: true }).setView(
-      [20.0075, 73.79],
-      13,
-    );
+    const map = L.map(containerRef.current, { zoomControl: true, scrollWheelZoom: true }).setView(RAMKUND, RAMKUND_ZOOM);
     L.control.scale({ imperial: false }).addTo(map);
     mapRef.current = map;
     return () => {
@@ -138,9 +145,7 @@ export default function LeafletMap({
       m.on("click", () => onSelect?.(f.id));
       markersRef.current[f.id] = m;
     });
-    if (points.length && !focus) {
-      map.fitBounds(L.latLngBounds(points.map((p) => [p.lat, p.lng] as [number, number])).pad(0.2));
-    }
+    // No focus selected: keep the default Ramkund home view.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [points, lang, focus]);
 
@@ -190,6 +195,68 @@ export default function LeafletMap({
       trackRef.current.addLatLng([lat, lng]);
     }
     if (center) map.flyTo([lat, lng], Math.max(map.getZoom(), 16), { duration: 0.8 });
+    if (sharingRef.current) maybeShare(lat, lng, acc);
+  };
+
+  const sharingRef = useRef(false);
+
+  const shareMessage = (lat: number, lng: number, acc: number) => {
+    const target = (items ?? FACILITIES).find((p) => p.id === focusRef.current);
+    const coords = `${lat.toFixed(5)}, ${lng.toFixed(5)} (±${Math.round(acc)} m)`;
+    if (target) {
+      const d = distanceMeters({ lat, lng }, { lat: target.lat, lng: target.lng });
+      return `I'm sharing my live location with you for tracking: ${coords}. I'm navigating to ${target.name} — about ${formatDistance(d)} away, roughly ${walkEta(d)} on foot. Guide me there step by step and warn me about crowd or route restrictions.`;
+    }
+    return `I'm sharing my live location with you for tracking: ${coords}. Tell me the nearest ghats, medical camps, toilets and Anna Kshetras around me and keep tracking me while I move.`;
+  };
+
+  const maybeShare = (lat: number, lng: number, acc: number) => {
+    const prev = lastSharedRef.current;
+    // only re-notify KumbhDoot after ~150 m of movement
+    if (prev && distanceMeters(prev, { lat, lng }) < 150) return;
+    lastSharedRef.current = { lat, lng };
+    setSharedAt(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
+    askKumbhDoot(shareMessage(lat, lng, acc));
+  };
+
+  const toggleShare = () => {
+    if (sharing) {
+      sharingRef.current = false;
+      setSharing(false);
+      return;
+    }
+    if (!navigator.geolocation) return setLocError("Geolocation unavailable on this device");
+    setLocError(null);
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (p) => {
+        setLocating(false);
+        sharingRef.current = true;
+        setSharing(true);
+        lastSharedRef.current = null;
+        placeUser(p.coords.latitude, p.coords.longitude, p.coords.accuracy, true);
+        maybeShare(p.coords.latitude, p.coords.longitude, p.coords.accuracy);
+        if (watchRef.current === null) startWatch();
+      },
+      (e) => {
+        setLocating(false);
+        setLocError(e.message || "Unable to share your location");
+      },
+      { enableHighAccuracy: true, timeout: 10000 },
+    );
+  };
+
+  const startWatch = () => {
+    if (!navigator.geolocation || watchRef.current !== null) return;
+    setTracking(true);
+    watchRef.current = navigator.geolocation.watchPosition(
+      (p) => placeUser(p.coords.latitude, p.coords.longitude, p.coords.accuracy, false),
+      (e) => {
+        setLocError(e.message || "Live tracking stopped");
+        setTracking(false);
+      },
+      { enableHighAccuracy: true, maximumAge: 3000, timeout: 15000 },
+    );
   };
 
   const toggleTracking = () => {
@@ -197,6 +264,8 @@ export default function LeafletMap({
       if (watchRef.current !== null) navigator.geolocation.clearWatch(watchRef.current);
       watchRef.current = null;
       setTracking(false);
+      sharingRef.current = false;
+      setSharing(false);
       return;
     }
     if (!navigator.geolocation) return setLocError("Geolocation unavailable on this device");
@@ -248,6 +317,14 @@ export default function LeafletMap({
           {locating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Crosshair className="h-4 w-4" />}
         </button>
         <button
+          onClick={toggleShare}
+          aria-label={sharing ? "Stop sharing live location with KumbhDoot" : "Share live location with KumbhDoot"}
+          title={sharing ? "Stop sharing with KumbhDoot" : "Share live location with KumbhDoot"}
+          className={`flex h-10 w-10 items-center justify-center rounded-full border shadow-lg backdrop-blur ${sharing ? "bg-accent text-accent-foreground" : "bg-card/95 hover:border-accent"}`}
+        >
+          {sharing ? <CircleStop className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
+        </button>
+        <button
           onClick={toggleTracking}
           aria-label="Track my live location"
           className={`flex h-10 w-10 items-center justify-center rounded-full border shadow-lg backdrop-blur ${tracking ? "bg-primary text-primary-foreground" : "bg-card/95 hover:border-accent"}`}
@@ -255,6 +332,15 @@ export default function LeafletMap({
           <LocateFixed className={`h-4 w-4 ${tracking ? "animate-pulse" : ""}`} />
         </button>
       </div>
+
+      {sharing && (
+        <div className="absolute left-3 top-3 z-[400] max-w-[75%] rounded-full border bg-accent/95 px-3 py-1.5 text-xs font-medium text-accent-foreground shadow-lg backdrop-blur">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-white" />
+            Sharing live location with KumbhDoot{sharedAt ? ` · updated ${sharedAt}` : ""}
+          </span>
+        </div>
+      )}
 
       {(tracking || locError) && (
         <div className="absolute left-3 bottom-6 z-[400] max-w-[70%] rounded-full border bg-card/95 px-3 py-1.5 text-xs shadow-lg backdrop-blur">
