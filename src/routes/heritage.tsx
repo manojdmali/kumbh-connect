@@ -5,6 +5,7 @@ import h2 from "@/assets/heritage-2.jpg";
 import h3 from "@/assets/heritage-3.jpg";
 import h4 from "@/assets/heritage-4.jpg";
 import { useEffect, useRef } from "react";
+import { TIMELINE } from "@/data/mock";
 
 export const Route = createFileRoute("/heritage")({
   head: () => ({ meta: [
